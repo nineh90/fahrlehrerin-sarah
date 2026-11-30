@@ -29,6 +29,12 @@ $kuerzel = static function (array $a): string {
             Deine Website ist online. Hier änderst du Texte, trägst Videos ein
             und siehst dir alles vorher in Ruhe an.
         </p>
+        <?php if ($vorname === ''): ?>
+            <p class="dash-small" style="margin:.5rem 0 0;">
+                Wie dürfen wir dich ansprechen?
+                <a href="<?= url('/admin/passwort') ?>">Namen eintragen</a>
+            </p>
+        <?php endif; ?>
     </div>
 
     <div class="quick-actions">

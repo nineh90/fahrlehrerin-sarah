@@ -79,18 +79,17 @@ $hatFehler = static function (array $felder) use ($errors): string {
 ?>
 <section class="page-head">
     <div class="container">
-        <h1>Kontakt</h1>
-        <p class="page-lead">
-            Am schnellsten geht ein Anruf. Wenn ich gerade fahre, gehe ich nicht ran –
-            <a href="#schreib-mir">schreib mir dann einfach</a>, ich melde mich zurück.
-        </p>
+        <h1><?= t('kontakt.hero.titel') ?></h1>
+        <p class="page-lead"><?= t('kontakt.hero.text', [
+            '{formular}' => '<a href="#schreib-mir">' . t('kontakt.hero.link') . '</a>',
+        ]) ?></p>
     </div>
 </section>
 
 <section class="section">
     <div class="container split-grid">
         <div class="card">
-            <h2 style="margin-top:0;">So erreichst du mich</h2>
+            <h2 style="margin-top:0;"><?= t('kontakt.wege.titel') ?></h2>
             <ul class="contact-list">
                 <li>
                     <span class="contact-label">Telefon</span>
@@ -163,8 +162,8 @@ $hatFehler = static function (array $felder) use ($errors): string {
     <div class="container">
         <div class="section-head">
             <div class="section-head-text">
-                <span class="section-eyebrow">Schreib mir</span>
-                <h2>Lieber tippen als telefonieren?</h2>
+                <span class="section-eyebrow"><?= t('kontakt.form.augenbraue') ?></span>
+                <h2><?= t('kontakt.form.titel') ?></h2>
             </div>
         </div>
 
@@ -179,7 +178,7 @@ $hatFehler = static function (array $felder) use ($errors): string {
                 <?php if (($erfolg ?? '') !== ''): ?>
                     <div class="form-erfolg" role="status">
                         <span class="form-erfolg-zeichen"><?= icon('check') ?></span>
-                        <h3>Angekommen.</h3>
+                        <h3><?= t('kontakt.form.erfolg') ?></h3>
                         <p><?= e($erfolg) ?></p>
                         <p>
                             <a href="<?= url('/kontakt') ?>#schreib-mir">Noch eine Nachricht schreiben</a>
@@ -213,7 +212,7 @@ $hatFehler = static function (array $felder) use ($errors): string {
                         ['felder' => ['anliegen'], 'meldung' => Contact::MELDUNGEN['anliegen']],
                     ]) ?>>
                         <fieldset class="form-fieldset"<?= isset($errors['anliegen']) ? ' aria-invalid="true"' : '' ?>>
-                            <legend>Worum geht es?</legend>
+                            <legend><?= t('kontakt.form.anliegen') ?></legend>
                             <?php /* Wörtlich die sechs Karten aus „Wobei ich dich begleite"
                                      (Startseite), plus „Etwas anderes". Keine zweite,
                                      abweichende Leistungsliste – und nichts, was hier
@@ -227,9 +226,7 @@ $hatFehler = static function (array $felder) use ($errors): string {
                                     </label>
                                 <?php endforeach; ?>
                             </span>
-                            <span class="form-hint">
-                                Nimm das Nächstliegende – ganz genau muss es nicht passen.
-                            </span>
+                            <span class="form-hint"><?= t('kontakt.form.anliegen.hinweis') ?></span>
                             <?= $fehler('anliegen') ?>
                         </fieldset>
                     </div>
@@ -237,13 +234,10 @@ $hatFehler = static function (array $felder) use ($errors): string {
                     <!-- 2 -->
                     <div class="form-step">
                         <label>
-                            Willst du mir noch etwas sagen?
+                            <?= t('kontakt.form.nachricht') ?>
                             <textarea name="nachricht" rows="6" maxlength="<?= Contact::MAX_NACHRICHT ?>"
                                       placeholder="Muss nicht sein."<?= $fehlerAttr('nachricht') ?>><?= e((string) ($values['nachricht'] ?? '')) ?></textarea>
-                            <span class="form-hint">
-                                Wenn dir etwas wichtig ist, schreib es hier rein. Sonst einfach
-                                weiter.
-                            </span>
+                            <span class="form-hint"><?= t('kontakt.form.nachricht.hinweis') ?></span>
                             <?= $fehler('nachricht') ?>
                         </label>
                     </div>
@@ -255,7 +249,7 @@ $hatFehler = static function (array $felder) use ($errors): string {
                         ['felder' => ['einwilligung'],       'meldung' => Contact::MELDUNGEN['einwilligung']],
                     ]) ?>>
                         <label>
-                            Wie heißt du?
+                            <?= t('kontakt.form.name') ?>
                             <input type="text" name="name" maxlength="80"
                                    value="<?= old('name', $values) ?>"
                                    autocomplete="name"<?= $fehlerAttr('name') ?>>
@@ -263,7 +257,7 @@ $hatFehler = static function (array $felder) use ($errors): string {
                         </label>
 
                         <fieldset class="form-fieldset"<?= isset($errors['erreichbar']) ? ' aria-invalid="true"' : '' ?>>
-                            <legend>Wie melde ich mich zurück?</legend>
+                            <legend><?= t('kontakt.form.rueckweg') ?></legend>
                             <div class="form-row">
                                 <label>
                                     E-Mail
@@ -279,10 +273,7 @@ $hatFehler = static function (array $felder) use ($errors): string {
                                            autocomplete="tel">
                                 </label>
                             </div>
-                            <span class="form-hint">
-                                Eins von beidem reicht. Nur mit E-Mail-Adresse bekommst du
-                                gleich eine kurze Bestätigung.
-                            </span>
+                            <span class="form-hint"><?= t('kontakt.form.rueckweg.hinweis') ?></span>
                             <?= $fehler('erreichbar') ?>
                         </fieldset>
 
@@ -299,35 +290,26 @@ $hatFehler = static function (array $felder) use ($errors): string {
                     </div>
 
                     <div class="form-actions" data-absenden>
-                        <button class="btn btn-primary" type="submit">Nachricht abschicken</button>
+                        <button class="btn btn-primary" type="submit"><?= t('kontakt.form.knopf') ?></button>
                     </div>
                 </form>
                 <?php endif; ?>
             </div>
 
             <div>
-                <h3>Was danach passiert</h3>
+                <h3><?= t('kontakt.danach.titel') ?></h3>
                 <ul class="steps">
                     <li>
-                        <strong>Deine Angaben gehen als E-Mail an mich</strong>
-                        <span>
-                            Direkt in mein Postfach. Auf dieser Website wird nichts davon
-                            gespeichert – es gibt keine Liste, in der du danach stehst.
-                        </span>
+                        <strong><?= t('kontakt.danach1.titel') ?></strong>
+                        <span><?= t('kontakt.danach1.text') ?></span>
                     </li>
                     <li>
-                        <strong>Du bekommst eine kurze Bestätigung</strong>
-                        <span>
-                            Automatisch und sofort, damit du weißt, dass es angekommen ist –
-                            wenn du eine E-Mail-Adresse angegeben hast.
-                        </span>
+                        <strong><?= t('kontakt.danach2.titel') ?></strong>
+                        <span><?= t('kontakt.danach2.text') ?></span>
                     </li>
                     <li>
-                        <strong>Ich melde mich</strong>
-                        <span>
-                            Das kann ein, zwei Tage dauern – tagsüber sitze ich im Auto.
-                            Wenn es eilig ist, ruf mich lieber an.
-                        </span>
+                        <strong><?= t('kontakt.danach3.titel') ?></strong>
+                        <span><?= t('kontakt.danach3.text') ?></span>
                     </li>
                 </ul>
             </div>

@@ -51,7 +51,7 @@
                          Das Wort ist Sarahs eigenes: Ihr Vorspann direkt darunter
                          beginnt mit „Eine körperliche Einschränkung". Die Überschrift
                          sagt jetzt dasselbe wie der erste Satz. */ ?>
-                <h1>Fahren mit körperlichem Handicap</h1>
+                <h1><?= t('handicap.hero.titel') ?></h1>
                 <?php /* SARAHS VORSPANN, seit dem 21.08.2026 (Ticket SAR-82). Hier
                          stand eine kürzere Fassung von uns: „Mit Kleinwuchs, nach einem
                          Unfall oder mit einer Einschränkung, die dir jemand als
@@ -67,14 +67,7 @@
                          Er trägt seit SAR-113 `hero-lead` statt `page-lead` – anderer
                          Kasten, gleicher Wortlaut. An Sarahs Text ist nichts
                          geändert. */ ?>
-                <p class="hero-lead">
-                    Eine körperliche Einschränkung bedeutet nicht automatisch, dass du auf den
-                    Führerschein verzichten musst. Vielleicht bist du kleinwüchsig, hast nach
-                    einem Unfall körperliche Einschränkungen oder brauchst beim Fahren eine
-                    andere technische Lösung. Vielleicht wurde dir sogar schon gesagt, dass
-                    Autofahren für dich nicht möglich sei. Bevor du diesen Wunsch abhakst, lass
-                    uns gemeinsam schauen, was möglich ist.
-                </p>
+                <p class="hero-lead"><?= t('handicap.hero.text') ?></p>
             </div>
 
             <div class="duo-media">
@@ -164,17 +157,9 @@
                          Es steht damit für sich, und was darauf zu sehen ist,
                          sagt sein alt-Text. Das ist die Regel dieser Seite,
                          seit die Bildunterschriften weg sind. */ ?>
-                <h2>Autofahren mit angepasster Technik</h2>
-                <p>
-                    Ein angepasstes Fahrzeug fährt sich nicht unbedingt schwerer – zunächst
-                    einfach anders. Je nachdem, was du brauchst, können unterschiedliche
-                    technische Hilfsmittel zum Einsatz kommen.
-                </p>
-                <p>
-                    Ich zeige dir in Ruhe, wie die Bedienelemente funktionieren, wir stellen
-                    das Fahrzeug passend auf dich ein und du bekommst die Zeit, dich damit
-                    vertraut zu machen.
-                </p>
+                <h2><?= t('handicap.technik.titel') ?></h2>
+                <?= t_absaetze('handicap.technik.text') ?>
+                
             </div>
         </div>
     </div>
@@ -220,38 +205,20 @@
         <div class="card-grid card-grid--2">
             <article class="feature-card">
                 <span class="feature-icon"><?= icon('pedal') ?></span>
-                <h3>Linksgas</h3>
-                <p>
-                    Beim Linksgas befindet sich das Gaspedal links neben der Bremse und
-                    wird mit dem linken Fuß bedient. Das ursprüngliche Gaspedal wird für
-                    die Nutzung entsprechend gesichert. Gerade am Anfang ist die Bedienung
-                    ungewohnt. Deshalb üben wir sie Schritt für Schritt, bis deine Abläufe
-                    sicher werden.
-                </p>
+                <h3><?= t('handicap.karte1.titel') ?></h3>
+                <p><?= t('handicap.karte1.text') ?></p>
             </article>
 
             <article class="feature-card">
                 <span class="feature-icon"><?= icon('knob') ?></span>
-                <h3>Lenkraddrehknopf</h3>
-                <p>
-                    Ein Lenkraddrehknopf ermöglicht es, das Lenkrad sicher mit einer Hand
-                    zu führen. Das kann beispielsweise in Verbindung mit einer
-                    Handbedienung notwendig sein. Auch hier gilt: Erst kennenlernen, dann
-                    ausprobieren und anschließend so lange üben, bis die Bedienung sicher
-                    funktioniert.
-                </p>
+                <h3><?= t('handicap.karte2.titel') ?></h3>
+                <p><?= t('handicap.karte2.text') ?></p>
             </article>
 
             <article class="feature-card">
                 <span class="feature-icon"><?= icon('lever') ?></span>
-                <h3>Handbedienung</h3>
-                <p>
-                    Bei einer Handbedienung werden Gas und Bremse nicht mit den Füßen,
-                    sondern über eine entsprechende Bedienvorrichtung mit der Hand
-                    gesteuert. Das verlangt zunächst Aufmerksamkeit und Koordination. Wir
-                    nehmen uns die Zeit, die Bewegungsabläufe gemeinsam aufzubauen und zu
-                    festigen.
-                </p>
+                <h3><?= t('handicap.karte3.titel') ?></h3>
+                <p><?= t('handicap.karte3.text') ?></p>
             </article>
 
             <?php /* Hier stand bis zum 17.08.2026 „Prothesenfahren". Auf Wunsch
@@ -265,14 +232,8 @@
                      Systeme sie konkret im Auto hat, ist damit erledigt. */ ?>
             <article class="feature-card">
                 <span class="feature-icon"><?= icon('extension') ?></span>
-                <h3>Pedalverlängerung</h3>
-                <p>
-                    Pedalverlängerungen können eingesetzt werden, wenn Gas, Bremse oder
-                    Kupplung aufgrund der Körpergröße nicht sicher erreicht werden können.
-                    Dabei geht es nicht nur darum, die Pedale zu erreichen. Sitzposition,
-                    Sicht, Abstand zum Lenkrad und die sichere Bedienung des Fahrzeugs
-                    müssen zusammenpassen.
-                </p>
+                <h3><?= t('handicap.karte4.titel') ?></h3>
+                <p><?= t('handicap.karte4.text') ?></p>
             </article>
         </div>
     </div>
@@ -333,18 +294,9 @@
                          verweist auf die zuständigen Stellen und schlägt damit
                          die Brücke zum Abschnitt „Was wir vorher klären müssen"
                          weiter unten (SAR-84). */ ?>
-                <h2>Welche Lösung passt zu dir?</h2>
-                <p>
-                    Das lässt sich nicht pauschal beantworten – und genau deshalb schauen
-                    wir uns deine Situation individuell an. Manchmal reicht eine
-                    vergleichsweise kleine Anpassung, manchmal werden weitere technische
-                    Hilfsmittel benötigt.
-                </p>
-                <p>
-                    Welche Auflagen für deine Fahrerlaubnis gelten und welche
-                    Voraussetzungen erfüllt werden müssen, wird von den zuständigen Stellen
-                    geklärt.
-                </p>
+                <h2><?= t('handicap.loesung.titel') ?></h2>
+                <?= t_absaetze('handicap.loesung.text') ?>
+                
             </div>
         </div>
     </div>
@@ -467,20 +419,10 @@
             </div>
 
             <div class="duo-text">
-                <h2>Ich kenne die Technik</h2>
-                <p>
-                    Linksgas, Lenkraddrehknopf, Handbedienung für Gas und Bremse …
-                    Ich kenne die Technik und weiß, dass es länger dauern kann, bis es
-                    sich „normal“ anfühlt.
-                </p>
-                <p class="statement">
-                    Nicht ich muss mich wohl fühlen – <strong>du</strong> musst ein gutes
-                    Gefühl haben.
-                </p>
-                <p>
-                    Wir arbeiten auf Augenhöhe miteinander, ich gebe dir nur die
-                    Hilfestellung, es selbst zu schaffen.
-                </p>
+                <h2><?= t('handicap.technik2.titel') ?></h2>
+                <?= t_absaetze('handicap.technik2.text') ?>
+                <p class="statement"><?= t('handicap.technik2.satz') ?></p>
+                <?= t_absaetze('handicap.technik2.schluss') ?>
             </div>
         </div>
     </div>
@@ -499,17 +441,13 @@
     <div class="container">
         <div class="section-head">
             <div class="section-head-text">
-                <h2>So läuft es ab</h2>
+                <h2><?= t('handicap.ablauf.titel') ?></h2>
                 <?php /* Ihr Vorspann steht IM section-head, nicht als eigener
                          Absatz darunter – dieselbe Stelle wie auf der Startseite
                          bei „Wie du bei mir Fahrschüler:in wirst". Dort steht
                          auch, warum: Im Kopf gehört er zur Überschrift und
                          bekommt deren Einzug, den der Regenbogenbalken vorgibt. */ ?>
-                <p class="section-lead">
-                    Du musst vorher nicht schon wissen, welche Technik du brauchst oder wie
-                    der genaue Weg zu deinem Führerschein aussieht. Wir schauen gemeinsam,
-                    wo du gerade stehst und was die nächsten Schritte sind.
-                </p>
+                <p class="section-lead"><?= t('handicap.ablauf.text') ?></p>
             </div>
         </div>
 
@@ -559,52 +497,28 @@
         <ol class="process process--stapel">
             <li class="process-step">
                 <span class="process-num">1</span>
-                <h3>Wir sprechen miteinander</h3>
-                <p>Am Anfang steht ein unverbindliches Telefonat. Du erzählst mir kurz von
-                   deiner Situation und davon, was du erreichen möchtest. Ich höre zu,
-                   beantworte deine ersten Fragen und sage dir offen, wobei ich dich
-                   unterstützen kann – und was von einer zuständigen Stelle oder durch ein
-                   Gutachten geklärt werden muss.</p>
+                <h3><?= t('handicap.schritt1.titel') ?></h3>
+                <p><?= t('handicap.schritt1.text') ?></p>
             </li>
             <li class="process-step">
                 <span class="process-num">2</span>
-                <h3>Gutachten &amp; mögliche Auflagen</h3>
-                <p>Je nach Art und Umfang deiner Einschränkung kann für die Fahrerlaubnis
-                   ein ärztliches oder fachärztliches Gutachten und gegebenenfalls eine
-                   weitere Begutachtung erforderlich sein. Dabei wird geklärt, ob und unter
-                   welchen Voraussetzungen du ein Fahrzeug führen kannst und welche
-                   technischen Anpassungen oder Auflagen notwendig sind. Du musst dich durch
-                   diesen Prozess nicht allein durchkämpfen. Ich kann dir erklären, was die
-                   einzelnen Schritte für deine praktische Fahrausbildung bedeuten und
-                   worauf es anschließend beim Fahren ankommt.</p>
+                <h3><?= t('handicap.schritt2.titel') ?></h3>
+                <p><?= t('handicap.schritt2.text') ?></p>
             </li>
             <li class="process-step">
                 <span class="process-num">3</span>
-                <h3>Kennenlernen &amp; ausprobieren</h3>
-                <p>Sobald die Voraussetzungen geklärt sind, geht es an die Praxis. Wir
-                   stellen das Fahrzeug und die vorhandenen Hilfsmittel so ein, dass sie zu
-                   dir passen. Dann lernst du die Bedienung in Ruhe kennen und bekommst ein
-                   Gefühl dafür, wie sich das Fahren damit anfühlt. Ohne Druck und ohne die
-                   Erwartung, dass alles sofort funktionieren muss.</p>
+                <h3><?= t('handicap.schritt3.titel') ?></h3>
+                <p><?= t('handicap.schritt3.text') ?></p>
             </li>
             <li class="process-step">
                 <span class="process-num">4</span>
-                <h3>Wir üben in deinem Tempo</h3>
-                <p>Dann machen wir das, was Fahrausbildung eigentlich ausmacht: üben,
-                   wiederholen und sicherer werden. Manche Abläufe funktionieren schnell,
-                   andere brauchen Zeit. Beides ist völlig in Ordnung. Mir ist wichtiger,
-                   dass du dich mit dem Fahrzeug und der Technik wirklich sicher fühlst, als
-                   dass wir irgendeinen Zeitplan erfüllen.</p>
+                <h3><?= t('handicap.schritt4.titel') ?></h3>
+                <p><?= t('handicap.schritt4.text') ?></p>
             </li>
             <li class="process-step">
                 <span class="process-num">5</span>
-                <h3>Sicher Richtung Prüfung</h3>
-                <p>Wenn die notwendigen Voraussetzungen erfüllt sind und du für die Prüfung
-                   bereit bist, kümmert sich die Fahrschule um die weiteren Schritte und die
-                   Anmeldung bei der Prüfstelle. Bis dahin arbeiten wir gemeinsam daran, dass
-                   du das Fahrzeug sicher beherrschst und weißt, was dich in der Prüfung
-                   erwartet. Das Ziel ist nicht, irgendwie durch die Prüfung zu kommen. Das
-                   Ziel ist, dass du danach selbstständig und sicher unterwegs sein kannst.</p>
+                <h3><?= t('handicap.schritt5.titel') ?></h3>
+                <p><?= t('handicap.schritt5.text') ?></p>
             </li>
         </ol>
     </div>
@@ -659,29 +573,14 @@
                  und bleibt. */ ?>
         <div class="section-head">
             <div class="section-head-text">
-                <h2>Was wir vorher klären müssen</h2>
+                <h2><?= t('handicap.klaeren.titel') ?></h2>
             </div>
         </div>
 
         <div class="prose">
-            <p>
-                Ich bin Fahrlehrerin – keine Ärztin und keine Gutachterin. Deshalb kann
-                und werde ich nicht beurteilen, ob du aus medizinischer Sicht
-                fahrtauglich bist oder welche Auflagen für deine Fahrerlaubnis notwendig
-                sind. Diese Entscheidungen gehören in die Hände der zuständigen
-                Fachleute und Behörden.
-            </p>
-            <p>
-                Was ich beurteilen kann: wie du mit der für dich vorgesehenen Technik im
-                Fahrzeug zurechtkommst, wo wir in der praktischen Ausbildung ansetzen
-                und was wir gemeinsam trainieren können.
-            </p>
-            <p>
-                Wenn du noch ganz am Anfang stehst und nicht weißt, welche Gutachten,
-                Nachweise oder nächsten Schritte für dich notwendig sind, darfst du dich
-                trotzdem bei mir melden. Wir schauen gemeinsam, wo du gerade stehst – und
-                von dort aus geht es weiter.
-            </p>
+            <?= t_absaetze('handicap.klaeren.text') ?>
+            
+            
         </div>
 
         <?php /* DER EINZIGE SATZ DES ALTEN KASTENS, DER ÜBRIG IST, und der
@@ -708,12 +607,10 @@
         <div class="notice" style="--card-accent: var(--c-yellow);">
             <?= icon('shield') ?>
             <div>
-                <h3>Anmeldung und Vertrag</h3>
-                <p>
-                    Anmeldung, Vertrag und Preise laufen über
-                    <?= $school !== '' ? 'die ' . school_link() : 'die Fahrschule, bei der ich angestellt bin' ?> –
-                    ich bin deine Fahrlehrerin, nicht deine Vertragspartnerin.
-                </p>
+                <h3><?= t('handicap.vertrag.titel') ?></h3>
+                <p><?= t('handicap.vertrag.text', [
+                    '{fahrschule}' => $school !== '' ? school_link() : 'Fahrschule, bei der ich angestellt bin',
+                ]) ?></p>
             </div>
         </div>
 
@@ -755,14 +652,8 @@
                      uns war. Begründung eine Ebene tiefer, wo der Knopf
                      stand. */ ?>
             <div class="cta-text">
-                <h2>Du weißt noch nicht, ob das bei dir möglich ist?</h2>
-                <p>
-                    Dann musst du das auch noch nicht wissen. Melde dich einfach bei mir
-                    und erzähl mir kurz, worum es bei dir geht. Wir schauen gemeinsam, wo
-                    du gerade stehst und welcher nächste Schritt sinnvoll ist. Du musst
-                    nicht mit fertigen Antworten zu mir kommen. Eine Frage reicht für den
-                    Anfang.
-                </p>
+                <h2><?= t('handicap.cta.titel') ?></h2>
+                <?= t_absaetze('handicap.cta.text') ?>
             </div>
             <?php /* HIER STAND DER SANDER-KNOPF – gefallen am 31.08.2026 mit
                      Ticket SAR-101 (Sarah: „zu viel Sander"). Damit ist auch

@@ -169,7 +169,7 @@ $schoolUrl = trim((string) config('school.url'));
                          Die drei harten Umbrüche bleiben: Sie geben der
                          Überschrift ihre Form, und die Zeilen enden an den
                          Stellen, an denen man beim Lesen ohnehin Luft holt. */ ?>
-                <h1 data-typewriter>Führerschein<br>für Menschen<br>mit Handicap</h1>
+                <h1 data-typewriter><?= t('start.hero.titel') ?></h1>
                 <?php /* "fast" = doppeltes Tempo. Das ist kein Detail: Bei 42 ms
                          je Zeichen tippt die Seite mit rund 285 Wörtern pro
                          Minute, also ungefähr Lesegeschwindigkeit – dann fühlt
@@ -220,11 +220,7 @@ $schoolUrl = trim((string) config('school.url'));
                          es beim Tippen wieder. Der zweite Satz bleibt bewusst
                          frei umbrechend – feste Umbrüche in einem langen Satz
                          sitzen auf dem Handy immer falsch. */ ?>
-                <p class="hero-lead" data-typewriter="fast">
-                    Moin ihr Lieben.<br>Mein Name ist Sarah. Ich bin Fahrlehrerin für die
-                    Klassen B und BE. Spezialisiert habe ich mich auf die
-                    Führerschein-Ausbildung für Menschen mit Handicap.
-                </p>
+                <p class="hero-lead" data-typewriter="fast"><?= t('start.hero.text') ?></p>
                 <p class="hero-meta">
                     <?= icon('pin') ?>
 <?php /* „Unterwegs in" steht nur noch für Vorlesesoftware da: Sichtbar
@@ -273,7 +269,7 @@ $schoolUrl = trim((string) config('school.url'));
                          .env leert, bekommt hier wieder den alten Knopf – nicht
                          einen, der ins Leere zeigt. */ ?>
                 <div class="hero-actions">
-                    <a class="btn btn-primary btn-lg" href="<?= url('/ueber-mich') ?>">Über mich</a>
+                    <a class="btn btn-primary btn-lg" href="<?= url('/ueber-mich') ?>"><?= t('start.hero.knopf') ?></a>
                     <?php if ($school !== '' && $schoolUrl !== ''): ?>
                         <a class="btn btn-ghost btn-lg" href="<?= e($schoolUrl) ?>" target="_blank" rel="noopener">
                             <?= e($school) ?> &nearr;
@@ -378,10 +374,7 @@ $schoolUrl = trim((string) config('school.url'));
                             Schau es dir direkt auf TikTok an.
                         </a>
                     </video>
-                    <figcaption>
-                        „Führerschein mit Trisomie 21 – ist das möglich?" – ein Ausschnitt
-                        von meinem Kanal
-                    </figcaption>
+                    <figcaption><?= t('start.video.unterschrift') ?></figcaption>
                 </figure>
             </div>
 
@@ -408,16 +401,9 @@ $schoolUrl = trim((string) config('school.url'));
                          Absatzes darunter fast wörtlich („Auf meinen Kanälen zeige
                          ich …"). So bleibt der Ton der Vorlage erhalten, und die
                          einzige Behauptung, die nicht mehr stimmte, ist raus. */ ?>
-                <h2>Was wirklich passiert</h2>
-                <p>
-                    Auf meinen Kanälen zeige ich meinen Arbeitsalltag: Situationen, die in
-                    der Prüfung immer wieder schiefgehen, Fragen, die mir jede Woche
-                    gestellt werden, und wie ein angepasstes Fahrzeug von innen aussieht.
-                </p>
-                <p>
-                    Kein Hochglanz, keine Werbung – einfach das, was ich sowieso den
-                    ganzen Tag erkläre. Ein Beispiel siehst du hier direkt.
-                </p>
+                <h2><?= t('start.kanaele.titel') ?></h2>
+                <?= t_absaetze('start.kanaele.text') ?>
+                
                 <?php /* Beide Knöpfe tragen den Namen der Plattform, nicht den
                          Handle (Sarah, 17.08.2026). Vorher stand auf dem einen
                          „@fahrlehrerin_sarah" und auf dem anderen „Instagram" –
@@ -515,12 +501,8 @@ $schoolUrl = trim((string) config('school.url'));
                  dort hervorgehoben. Das ist Absicht: Ein Kernsatz darf zweimal
                  vorkommen, hier als Zitat, dort im Zusammenhang. */ ?>
         <blockquote class="quote">
-            <p>
-                „Ich sehe nicht zuerst die Einschränkung. Ich schaue auf den Menschen,
-                seine Fähigkeiten, seine Möglichkeiten und darauf, was wir gemeinsam
-                erreichen können."
-            </p>
-            <footer>Sarah</footer>
+            <p><?= t('start.zitat.text') ?></p>
+            <footer><?= t('start.zitat.name') ?></footer>
         </blockquote>
     </div>
 </section>
@@ -548,7 +530,7 @@ $schoolUrl = trim((string) config('school.url'));
                          keine Fahrzeugklasse sind – Handicap und die Angst
                          vorm Steuer. „Was ich mit dir fahre" hätte für die
                          beiden zu kurz gegriffen. */ ?>
-                <h2>Wobei ich dich begleite</h2>
+                <h2><?= t('start.karten.titel') ?></h2>
             </div>
         </div>
 
@@ -570,37 +552,30 @@ $schoolUrl = trim((string) config('school.url'));
         <div class="card-grid card-grid--3">
             <article class="feature-card">
                 <span class="feature-icon"><?= icon('car') ?></span>
-                <h3>Klasse B</h3>
+                <h3><?= t('start.karte1.titel') ?></h3>
                 <?php /* SARAHS FASSUNG, 21.08.2026 (SAR-67). Geändert ist nur der
                          zweite Satz: „Automatik oder Schaltung, wie es zu dir
                          passt" hieß, dass die Person allein wählt – ihr Satz sagt,
                          dass sie gemeinsam wählen. Der Gedankenstrich ist derselbe
                          wie im Satz davor (–, kein Bindestrich), sonst stünden
                          zwei verschiedene Striche in einem Absatz. */ ?>
-                <p>
-                    Der Autoführerschein – von der ersten Runde auf dem Parkplatz bis zur
-                    Prüfungsfahrt. Automatik oder Schaltung – wir finden gemeinsam das
-                    passende Fahrzeug für dich.
-                </p>
+                <p><?= t('start.karte1.text') ?></p>
             </article>
 
             <article class="feature-card">
                 <span class="feature-icon"><?= icon('trailer') ?></span>
-                <h3>Klasse BE</h3>
+                <h3><?= t('start.karte2.titel') ?></h3>
                 <?php /* SARAHS FASSUNG, 21.08.2026 (SAR-68). Die Aufzählung
                          „Pferdeanhänger, Wohnwagen, Baustellenhänger" ist
                          entfallen; übrig bleibt, worum es beim BE tatsächlich
                          geht. Der Schlusspunkt ist ergänzt – die Vorlage hatte
                          keinen, und alle Karten dieser Reihe enden mit einem. */ ?>
-                <p>
-                    Fahren mit Anhänger: Vor allem Rangieren – rückwärts um die Ecke will
-                    geübt sein.
-                </p>
+                <p><?= t('start.karte2.text') ?></p>
             </article>
 
             <article class="feature-card">
                 <span class="feature-icon"><?= icon('wheelchair') ?></span>
-                <h3>Ausbildung mit Handicap</h3>
+                <h3><?= t('start.karte3.titel') ?></h3>
                 <?php /* SAR-43: Stand bis zum 17.08.2026 als „Fahren mit Prothese,
                          Lenkhilfe oder Handbedienung". Die drei Beispiele lasen sich
                          als die Liste dessen, was geht – kleinwüchsige Fahrschüler:innen
@@ -658,11 +633,7 @@ $schoolUrl = trim((string) config('school.url'));
                          (Adjektivendung) und ein Komma vor dem Infinitivsatz
                          („die Hilfestellung, es selbst zu schaffen"). Sonst ist
                          nichts geändert. */ ?>
-                <p>
-                    Ganz gleich, ob körperliches oder seelisches Handicap. Ich gebe dir
-                    die Hilfestellung, es selbst zu schaffen. Gemeinsam erarbeiten wir
-                    den perfekten Weg zur Mobilität für dich.
-                </p>
+                <p><?= t('start.karte3.text') ?></p>
             </article>
 
             <?php /* SAR-44. Steht hinter „Ausbildung mit Handicap": beides ist
@@ -684,7 +655,7 @@ $schoolUrl = trim((string) config('school.url'));
                      verspricht, der einzige Bruch. */ ?>
             <article class="feature-card">
                 <span class="feature-icon"><?= icon('ear') ?></span>
-                <h3>Ausbildung mit Hörschädigung</h3>
+                <h3><?= t('start.karte4.titel') ?></h3>
                 <?php /* SARAHS FASSUNG von SAR-70 (21.08.2026), EIN SATZ DAVON
                          SEIT SAR-99 (30.08.2026) NEU – EBENFALLS VON IHR.
 
@@ -707,12 +678,7 @@ $schoolUrl = trim((string) config('school.url'));
                          Zwei Angaben aus einer früheren Fassung fehlen weiterhin:
                          „farbig nach Dringlichkeit" und „Schild". Wie die App im
                          Einzelnen arbeitet, steht im Kommentar darüber. */ ?>
-                <p>
-                    Was ich sage, hörst du nicht – also zeige ich es dir. Meine Anweisungen
-                    erscheinen als Pop-up auf einem Bildschirm im Auto. Unsere eigens
-                    entwickelte App dafür heißt FahrSignal und befindet sich gerade in der
-                    Testphase.
-                </p>
+                <p><?= t('start.karte4.text') ?></p>
             </article>
 
             <?php /* SAR-65, 21.08.2026. Steht ZWISCHEN Hörschädigung und Angst,
@@ -755,13 +721,8 @@ $schoolUrl = trim((string) config('school.url'));
                      mitbringt wie einen Anhänger. */ ?>
             <article class="feature-card">
                 <span class="feature-icon"><?= icon('infinity') ?></span>
-                <h3>Neurodivergenz</h3>
-                <p>
-                    ADHS, Autismus, PTBS oder andere unsichtbare Beeinträchtigungen müssen
-                    kein Hindernis für den Führerschein sein. Manchmal braucht es einfach
-                    mehr Verständnis, individuelle Unterstützung und eine Fahrausbildung,
-                    die an <strong>dich</strong> angepasst wird.
-                </p>
+                <h3><?= t('start.karte5.titel') ?></h3>
+                <p><?= t('start.karte5.text') ?></p>
             </article>
 
             <?php /* SARAHS FASSUNG, seit dem 21.08.2026 (Ticket SAR-71). Der
@@ -775,12 +736,8 @@ $schoolUrl = trim((string) config('school.url'));
                      vermerkt; sonst ist an ihrem Wortlaut nichts geändert. */ ?>
             <article class="feature-card">
                 <span class="feature-icon"><?= icon('thumb') ?></span>
-                <h3>Angstfrei ans Steuer</h3>
-                <p>
-                    Prüfung mehrfach nicht bestanden? Seit dem Unfall nicht mehr gefahren?
-                    Wir nehmen uns gemeinsam die Zeit, die du benötigst, um zu deinem
-                    persönlichen Ziel zu kommen.
-                </p>
+                <h3><?= t('start.karte6.titel') ?></h3>
+                <p><?= t('start.karte6.text') ?></p>
             </article>
         </div>
     </div>
@@ -835,7 +792,7 @@ $schoolUrl = trim((string) config('school.url'));
                          vollständig in der Kachel. */ ?>
                 <div class="section-head">
                     <div class="section-head-text">
-                        <h2>Wie du bei mir Fahrschüler:in wirst</h2>
+                        <h2><?= t('start.anmeldung.titel') ?></h2>
                     </div>
                 </div>
 

@@ -170,6 +170,7 @@ $canonical = absolute_url($canonicalPath ?? current_path());
     <?php /* Nach dem Fuß, nicht darin: Der Fuß gehört Sarah, was darunter
              steht, ist die Signatur dessen, der die Seite gebaut hat. */ ?>
     <?php require APP_ROOT . '/app/Views/partials/nd-banner.php'; ?>
+    <?php if (Texte::vorschau()) { require APP_ROOT . '/app/Views/partials/text-vorschau.php'; } ?>
 
     <script src="<?= asset('js/main.js') ?>" defer></script>
     <?php /* Nur die Bedienung des Panels. Das Anwenden der Einstellungen liegt im

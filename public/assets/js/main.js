@@ -253,6 +253,67 @@
         });
     });
 
+    // Texte der Website (Admin): Felder wachsen mit, „Ursprünglichen Text
+    // einsetzen" / „Diese Fassung einsetzen" füllen das Feld, und wer mit
+    // ungespeicherten Änderungen die Seite verlässt, wird gefragt.
+    // Eingesetzt wird nur ins Feld – gespeichert ist erst nach Vorschau
+    // oder Veröffentlichen, wie bei jeder anderen Änderung auch.
+    document.querySelectorAll('[data-text-form]').forEach(function (form) {
+        var dirty = false;
+        var note = form.querySelector('[data-text-dirty]');
+        var grow = function (area) {
+            area.style.height = 'auto';
+            area.style.height = (area.scrollHeight + 2) + 'px';
+        };
+        var refresh = function (field) {
+            var reset = form.querySelector('[data-text-reset="#' + field.id + '"]');
+            if (reset) reset.hidden = field.value.trim() === field.getAttribute('data-standard');
+            if (field.tagName === 'TEXTAREA') grow(field);
+        };
+        var markDirty = function () {
+            dirty = true;
+            if (note) note.hidden = false;
+        };
+        var setValue = function (selector, value) {
+            var field = form.querySelector(selector);
+            if (!field) return;
+            field.value = value;
+            refresh(field);
+            markDirty();
+            field.focus();
+        };
+
+        form.querySelectorAll('textarea[data-autogrow]').forEach(grow);
+        form.addEventListener('input', function (event) {
+            if (event.target.matches('input, textarea')) {
+                refresh(event.target);
+                markDirty();
+            }
+        });
+        form.querySelectorAll('[data-text-reset]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                var field = form.querySelector(button.getAttribute('data-text-reset'));
+                if (field) setValue(button.getAttribute('data-text-reset'), field.getAttribute('data-standard'));
+            });
+        });
+        form.querySelectorAll('[data-text-set]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                setValue(button.getAttribute('data-text-set'), button.getAttribute('data-value'));
+            });
+        });
+        // Die Vorschau legt einen Entwurf ab: danach geht nichts mehr verloren.
+        form.addEventListener('submit', function () {
+            dirty = false;
+            if (note) note.hidden = true;
+        });
+        window.addEventListener('beforeunload', function (event) {
+            if (dirty) {
+                event.preventDefault();
+                event.returnValue = '';
+            }
+        });
+    });
+
     /* =====================================================================
        GETIPPTER HERO  ·  [data-typewriter]
        ---------------------------------------------------------------------

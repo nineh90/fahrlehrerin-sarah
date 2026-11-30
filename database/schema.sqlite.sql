@@ -14,6 +14,8 @@ DROP TABLE IF EXISTS bookings;
 DROP TABLE IF EXISTS slots;
 DROP TABLE IF EXISTS students;
 DROP TABLE IF EXISTS admins;
+DROP TABLE IF EXISTS texts;
+DROP TABLE IF EXISTS text_history;
 
 -- Sarah selbst (Backend-Zugang).
 --
@@ -63,3 +65,23 @@ CREATE TABLE IF NOT EXISTS videos (
     created_at  TEXT    NOT NULL DEFAULT (datetime('now','localtime')),
     UNIQUE (platform, external_id)
 );
+
+-- Texte der Website (30.11.2026). Nur Sarahs Änderungen stehen hier; der
+-- Standardtext kommt aus app/Textverzeichnis/. Legt Text::db() auf dem
+-- Server selbst an – migrate.php läuft dort nie.
+CREATE TABLE IF NOT EXISTS texts (
+    key         TEXT PRIMARY KEY,
+    published   TEXT,
+    draft       TEXT,
+    updated_at  TEXT NOT NULL DEFAULT (datetime('now','localtime')),
+    updated_by  INTEGER
+);
+
+CREATE TABLE IF NOT EXISTS text_history (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    key         TEXT NOT NULL,
+    value       TEXT NOT NULL,
+    replaced_at TEXT NOT NULL DEFAULT (datetime('now','localtime')),
+    replaced_by INTEGER
+);
+CREATE INDEX IF NOT EXISTS idx_text_history_key ON text_history (key, id);

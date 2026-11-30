@@ -36,15 +36,13 @@ $school = (string) config('school.name');
                          „Lieben" groß: substantiviertes Adjektiv in der Anrede.
                          Kleingeschrieben wäre es ein Rechtschreibfehler auf der
                          ersten Zeile, die jemand von Sarah liest. */ ?>
-                <h1>Moin ihr Lieben.<br>Mein Name ist Sarah.</h1>
+                <h1><?= t('ueber.hero.titel') ?></h1>
                 <?php /* Der Leitsatz, mit dem Sarahs eigener Text anfängt. Er stand
                          in ihrer Fassung als erste Zeile unter der Überschrift
                          „Über mich" – hier oben trägt er die ganze Seite. Vorher
                          stand an dieser Stelle ein Entwurf („Fahren lernt man nicht
                          durch Druck …"), der nie von ihr war. */ ?>
-                <p class="hero-lead">
-                    Mobilität bedeutet Freiheit, Selbstständigkeit und Teilhabe.
-                </p>
+                <p class="hero-lead"><?= t('ueber.hero.text') ?></p>
                 <p class="hero-meta">
                     <?= icon('pin') ?>
                     <?php /* „Unterwegs in" steht nur noch für Vorlesesoftware da:
@@ -62,7 +60,7 @@ $school = (string) config('school.name');
                          Knopf in der Nebenrolle sähe aus, als fehle der
                          eigentliche. */ ?>
                 <div class="hero-actions">
-                    <a class="btn btn-primary btn-lg" href="<?= url('/kontakt') ?>">Kontakt</a>
+                    <a class="btn btn-primary btn-lg" href="<?= url('/kontakt') ?>"><?= t('ueber.hero.knopf') ?></a>
                 </div>
             </div>
 
@@ -86,10 +84,7 @@ $school = (string) config('school.name');
                             Schau es dir direkt auf TikTok an.
                         </a>
                     </video>
-                    <figcaption>
-                        „Mit einem Handicap ist der Weg zum Führerschein oftmals steinig und
-                        schwer" – ein Ausschnitt von meinem Kanal
-                    </figcaption>
+                    <figcaption><?= t('ueber.video.unterschrift') ?></figcaption>
                 </figure>
             </div>
         </div>
@@ -155,22 +150,10 @@ $school = (string) config('school.name');
                          erfundenen Geschichte („weil jemand vor mir saß, dem drei
                          andere abgesagt hatten"). Ihre echte Geschichte steht eine
                          Sektion weiter unten und ist eine völlig andere. */ ?>
-                <h2>Über mich</h2>
-                <p>
-                    Ich bin ausgebildete Heilerziehungspflegerin und Fahrlehrerin aus
-                    Leidenschaft. In meiner Arbeit verbinde ich pädagogisches Fachwissen
-                    mit fahrpraktischer Kompetenz und einem Erfahrungsschatz, der mich
-                    bereits mein ganzes Leben begleitet.
-                </p>
-                <p>
-                    Mein besonderer Schwerpunkt liegt in der Fahrausbildung von Menschen
-                    mit Handicap und individuellen Beeinträchtigungen.
-                </p>
-                <p>
-                    Denn ich bin überzeugt: Ein Handicap sollte nicht automatisch
-                    bedeuten, auf persönliche Mobilität und die damit verbundene Freiheit
-                    verzichten zu müssen.
-                </p>
+                <h2><?= t('ueber.intro.titel') ?></h2>
+                <?= t_absaetze('ueber.intro.text') ?>
+                
+                
 
             </div>
         </div>
@@ -199,34 +182,34 @@ $school = (string) config('school.name');
             <ul class="facts">
                 <li>
                     <?= icon('heart') ?>
-                    <span><strong>Fahrlehrerin und Heilerziehungspflegerin</strong></span>
+                    <span><strong><?= t('ueber.fakt1') ?></strong></span>
                 </li>
                 <li>
                     <?= icon('car') ?>
-                    <span><strong>Klasse B und BE</strong></span>
+                    <span><strong><?= t('ueber.fakt2') ?></strong></span>
                 </li>
                 <li>
                     <?= icon('wheelchair') ?>
-                    <span><strong>Ausbildung mit Handicap</strong></span>
+                    <span><strong><?= t('ueber.fakt3') ?></strong></span>
                 </li>
                 <li>
                     <?= icon('shield') ?>
                     <span>
-                        <strong>Netzwerk aus Fachstellen</strong>
-                        <span>Unterstützung auch über die Fahrstunde hinaus</span>
+                        <strong><?= t('ueber.fakt4') ?></strong>
+                        <span><?= t('ueber.fakt4.text') ?></span>
                     </span>
                 </li>
                 <li>
                     <?= icon('pin') ?>
                     <span>
-                        <strong>Unterwegs in</strong>
+                        <strong><?= t('ueber.fakt5') ?></strong>
                         <span><?= e(implode(' · ', config('contact.area'))) ?></span>
                     </span>
                 </li>
                 <li>
                     <?= icon('chat') ?>
                     <span>
-                        <strong>Auch online</strong>
+                        <strong><?= t('ueber.fakt6') ?></strong>
                         <?php /* Die Kanalnamen sind die Links, nicht ein „hier"
                                  daneben: Wer „TikTok" liest, klickt darauf.
                                  Ziele kommen aus der Konfiguration (tiktok_url(),
@@ -294,12 +277,8 @@ $school = (string) config('school.name');
     <div class="container">
         <div class="accordion">
             <article class="accordion-item">
-                <h2 class="accordion-title">Warum mir diese Arbeit besonders am Herzen liegt</h2>
-                <p class="accordion-teaser">
-                    Aufgewachsen bin ich im schönen Hannover als ältestes von drei Kindern.
-                    Meine beiden jüngeren Geschwister kamen mit geistigen und körperlichen
-                    Beeinträchtigungen zur Welt.
-                </p>
+                <h2 class="accordion-title"><?= t('ueber.kap1.titel') ?></h2>
+                <p class="accordion-teaser"><?= t('ueber.kap1.teaser') ?></p>
                 <details>
                     <summary class="accordion-more">
                         <span class="accordion-more-open">Mehr lesen</span>
@@ -307,28 +286,16 @@ $school = (string) config('school.name');
                         <span class="accordion-chevron" aria-hidden="true"></span>
                     </summary>
                     <div class="accordion-body">
-                        <p>
-                            Dadurch durfte ich schon sehr früh lernen, dass Menschen unterschiedliche
-                            Voraussetzungen mitbringen – und dass manchmal einfach ein anderer Weg
-                            notwendig ist, um das gleiche Ziel zu erreichen.
-                        </p>
-                        <p>Diese Erfahrung prägt meine Arbeit bis heute.</p>
-                        <p class="statement">
-                            Ich sehe nicht zuerst die Einschränkung. Ich schaue auf den Menschen,
-                            seine Fähigkeiten, seine Möglichkeiten und darauf, was wir gemeinsam
-                            erreichen können.
-                        </p>
+                        <?= t_absaetze('ueber.kap1.text') ?>
+                        
+                        <p class="statement"><?= t('ueber.kap1.satz') ?></p>
                     </div>
                 </details>
             </article>
 
             <article class="accordion-item">
-                <h2 class="accordion-title">Fahrlehrerin und Pädagogin – eine besondere Kombination</h2>
-                <p class="accordion-teaser">
-                    Meine Ausbildung zur Heilerziehungspflegerin und meine Erfahrung im
-                    pädagogischen Bereich ermöglichen es mir, Fahrausbildung noch einmal aus
-                    einer anderen Perspektive zu betrachten.
-                </p>
+                <h2 class="accordion-title"><?= t('ueber.kap2.titel') ?></h2>
+                <p class="accordion-teaser"><?= t('ueber.kap2.teaser') ?></p>
                 <details>
                     <summary class="accordion-more">
                         <span class="accordion-more-open">Mehr lesen</span>
@@ -336,33 +303,17 @@ $school = (string) config('school.name');
                         <span class="accordion-chevron" aria-hidden="true"></span>
                     </summary>
                     <div class="accordion-body">
-                        <p>
-                            Menschen lernen unterschiedlich. Manche benötigen mehr Zeit, andere eine
-                            besondere Form der Erklärung, mehr Wiederholungen, klare Strukturen oder
-                            individuell angepasste Lernwege.
-                        </p>
-                        <p>Genau darauf kann ich eingehen.</p>
-                        <p>
-                            Für mich geht es deshalb nicht darum, eine klassische Fahrausbildung
-                            einfach auf einen Menschen mit Handicap zu übertragen. Es geht darum, die
-                            Fahrausbildung an den Menschen anzupassen.
-                        </p>
-                        <p>
-                            Mit Geduld, Ruhe, Empathie und der notwendigen fachlichen Kompetenz möchte
-                            ich meinen Fahrschülerinnen und Fahrschülern einen geschützten Rahmen
-                            geben, in dem sie lernen, Sicherheit gewinnen und Vertrauen in die eigenen
-                            Fähigkeiten entwickeln können.
-                        </p>
+                        <?= t_absaetze('ueber.kap2.text') ?>
+                        
+                        
+                        
                     </div>
                 </details>
             </article>
 
             <article class="accordion-item">
-                <h2 class="accordion-title">Gemeinsam schauen wir, was möglich ist</h2>
-                <p class="accordion-teaser">
-                    Eine körperliche, geistige oder andere Beeinträchtigung kann viele Fragen
-                    rund um den Führerschein mit sich bringen.
-                </p>
+                <h2 class="accordion-title"><?= t('ueber.kap3.titel') ?></h2>
+                <p class="accordion-teaser"><?= t('ueber.kap3.teaser') ?></p>
                 <details>
                     <summary class="accordion-more">
                         <span class="accordion-more-open">Mehr lesen</span>
@@ -375,23 +326,10 @@ $school = (string) config('school.name');
                                  Häkchen davor: Häkchen machen aus Fragen Merkmale, und das
                                  sind es nicht. */ ?>
                         <ul class="question-list">
-                            <li>Kann ich überhaupt einen Führerschein machen?</li>
-                            <li>Welche Voraussetzungen muss ich erfüllen?</li>
-                            <li>Benötige ich ein speziell angepasstes Fahrzeug?</li>
-                            <li>Welche Gutachten oder Genehmigungen sind notwendig?</li>
-                            <li>Und wer kann mich auf diesem Weg unterstützen?</li>
+                            <?= t_liste('ueber.kap3.fragen') ?>
                         </ul>
-                        <p>
-                            Mit diesen Fragen müssen meine Fahrschülerinnen und Fahrschüler und ihre
-                            Familien nicht allein bleiben.
-                        </p>
-                        <p>
-                            Durch meinen langjährigen Erfahrungsschatz und mein breit gefächertes
-                            Netzwerk aus Fachstellen, Hilfsorganisationen und kompetenten Partnern
-                            kann ich auch über die eigentliche Fahrstunde hinaus unterstützen,
-                            Orientierung geben und bei Bedarf die richtigen Ansprechpartner
-                            zusammenbringen.
-                        </p>
+                        <?= t_absaetze('ueber.kap3.text') ?>
+                        
                     </div>
                 </details>
             </article>
@@ -474,15 +412,9 @@ $school = (string) config('school.name');
         <div class="notice" style="--card-accent: var(--c-blue);">
             <?= icon('shield') ?>
             <div>
-                <h3>Anmelden kannst du dich nicht bei mir</h3>
-                <p>
-                    Ich bin angestellte Fahrlehrerin<?= $school !== '' ? ' bei der ' . school_link() : '' ?> –
-                    Anmeldung, Ausbildungsvertrag, Theorieunterricht und Preise laufen dort.
-                    Bei mir sitzt du im Auto: alle Fahrstunden von der ersten bis zur Prüfung.
-                </p>
-                <p>
-                    Sag bei der Anmeldung einfach, dass du bei mir fahren möchtest.
-                </p>
+                <h3><?= t('ueber.anmeldung.titel') ?></h3>
+                <?= t_absaetze('ueber.anmeldung.text', '', ['{fahrschule}' => $school !== '' ? school_link() : 'Fahrschule']) ?>
+                
             </div>
         </div>
     </div>

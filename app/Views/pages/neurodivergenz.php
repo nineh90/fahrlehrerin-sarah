@@ -80,12 +80,8 @@
     <div class="container hero-inner">
         <div class="duo duo--narrow-media">
             <div class="hero-content">
-                <h1>Fahrschule &amp; Neurodivergenz</h1>
-                <p class="hero-lead">
-                    Autismus, ADHS oder eine andere Art der Reizverarbeitung müssen kein
-                    Hindernis für den Führerschein sein. Manchmal braucht es einfach eine
-                    Fahrausbildung, die anders funktioniert.
-                </p>
+                <h1><?= t('neuro.hero.titel') ?></h1>
+                <p class="hero-lead"><?= t('neuro.hero.text') ?></p>
             </div>
 
             <div class="duo-media">
@@ -113,19 +109,8 @@
 <section class="section">
     <div class="container">
         <div class="prose">
-            <p>
-                Vielleicht fällt es dir schwer, gleichzeitig auf den Verkehr zu achten,
-                Anweisungen zu verarbeiten und das Fahrzeug zu bedienen. Vielleicht
-                überfordern dich viele Reize auf einmal. Vielleicht brauchst du klare
-                Abläufe, mehr Wiederholungen oder möchtest vorher genau wissen, was in
-                der nächsten Fahrstunde passiert. Oder du hast in einer anderen
-                Fahrschule die Erfahrung gemacht, dass dein Verhalten als Desinteresse,
-                Unaufmerksamkeit oder fehlende Motivation verstanden wurde.
-            </p>
-            <p>
-                Bei mir musst du nicht so lernen wie alle anderen. Wir schauen, wie du
-                am besten lernen kannst.
-            </p>
+            <?= t_absaetze('neuro.intro.text') ?>
+            
         </div>
     </div>
 </section>
@@ -134,12 +119,12 @@
     <div class="container">
         <div class="section-head">
             <div class="section-head-text">
-                <h2>Wenn Fahrschule mehr Kraft kostet</h2>
+                <h2><?= t('neuro.kraft.titel') ?></h2>
             </div>
         </div>
 
         <div class="prose">
-            <p>Eine Fahrstunde ist eine ziemlich anspruchsvolle Situation.</p>
+            <p><?= t('neuro.kraft.einleitung') ?></p>
 
             <?php /* SECHS EINWORT-SÄTZE ALS LISTE, nicht als Absatz. Sarah hat
                      sie am Stück geschrieben: „Verkehr beobachten. Schilder
@@ -152,22 +137,11 @@
                      sondern die Last, um die es im Absatz danach geht. Ein Haken
                      davor läse sich wie eine Erfolgsliste. */ ?>
             <ul class="beat-list">
-                <li>Verkehr beobachten.</li>
-                <li>Schilder wahrnehmen.</li>
-                <li>Spiegel kontrollieren.</li>
-                <li>Geschwindigkeit einschätzen.</li>
-                <li>Entscheidungen treffen.</li>
-                <li>Das Fahrzeug bedienen.</li>
-            </ul>
+<?= t_liste('neuro.kraft.liste') ?>
+</ul>
 
-            <p>Und gleichzeitig spricht neben dir noch jemand.</p>
-            <p>
-                Für Menschen mit ADHS, Autismus oder einer anderen Form von
-                Neurodivergenz kann diese Menge an Informationen besonders
-                herausfordernd sein. Das bedeutet nicht automatisch, dass du nicht
-                fahren kannst. Es kann bedeuten, dass wir die Art, wie wir es lernen,
-                anpassen müssen.
-            </p>
+            <?= t_absaetze('neuro.kraft.text') ?>
+            
         </div>
     </div>
 </section>
@@ -176,38 +150,22 @@
     <div class="container">
         <div class="section-head">
             <div class="section-head-text">
-                <h2>Was dir beim Lernen helfen kann</h2>
+                <h2><?= t('neuro.lernen.titel') ?></h2>
             </div>
         </div>
 
         <div class="prose">
-            <p>
-                Es gibt nicht die eine Methode, die für jeden neurodivergenten Menschen
-                funktioniert. Deshalb möchte ich zunächst herausfinden, was dir hilft.
-                Vielleicht sind es:
-            </p>
+            <p><?= t('neuro.lernen.einleitung') ?></p>
 
             <?php /* Neun Punkte. Einspaltig wäre das eine Kolonne, die über den
                      Bildschirmrand hinausläuft – hier stehen sie ab 720 px in
                      zwei Spalten (`--two`, Regel in nd-base.css). Häkchen sind
                      an dieser Stelle richtig: Sarah zählt auf, was hilft. */ ?>
             <ul class="check-list check-list--two">
-                <li>klare und direkte Anweisungen</li>
-                <li>möglichst wenig unnötiges Reden während anspruchsvoller Situationen</li>
-                <li>Abläufe, die wir vorher besprechen</li>
-                <li>feste Routinen</li>
-                <li>einzelne Schritte statt vieler Informationen gleichzeitig</li>
-                <li>Wiederholungen, ohne dass daraus Druck entsteht</li>
-                <li>kurze Erklärpausen</li>
-                <li>eine klare Rückmeldung dazu, was bereits funktioniert und woran wir noch arbeiten</li>
-                <li>die Möglichkeit, Fragen auch mehrmals zu stellen</li>
-            </ul>
+<?= t_liste('neuro.lernen.liste') ?>
+</ul>
 
-            <p>
-                Und vielleicht brauchst du etwas ganz anderes. Du kennst dich selbst am
-                besten. Wenn du bereits weißt, was dir beim Lernen hilft oder was dich
-                schnell überfordert, darfst du mir das sagen.
-            </p>
+            <?= t_absaetze('neuro.lernen.text') ?>
         </div>
     </div>
 </section>
@@ -270,21 +228,9 @@
             </div>
 
             <div class="duo-text">
-                <h2>Du musst dich bei mir nicht verstellen</h2>
-                <p>
-                    Manche Menschen haben gelernt, ihre Schwierigkeiten möglichst gut zu
-                    überspielen. Das musst du in meiner Fahrschule nicht. Wenn du gerade
-                    eine Pause brauchst, sag es. Wenn eine Anweisung für dich nicht
-                    eindeutig war, frag nach. Wenn dich etwas überfordert, können wir
-                    darüber sprechen. Und wenn du eine Erklärung anders brauchst,
-                    versuche ich es anders.
-                </p>
-                <p>
-                    Ich kann dir nicht versprechen, dass jede Fahrstunde entspannt sein
-                    wird. Autofahren bedeutet auch, mit unerwarteten Situationen umgehen
-                    zu lernen. Aber ich kann darauf achten, wie wir dich darauf
-                    vorbereiten.
-                </p>
+                <h2><?= t('neuro.verstellen.titel') ?></h2>
+                <?= t_absaetze('neuro.verstellen.text') ?>
+                
             </div>
         </div>
     </div>
@@ -296,22 +242,13 @@
             <div class="section-head-text">
             <?php /* Das Fragezeichen mitten in der Überschrift und der Punkt am
                          Ende sind ihre – nicht glätten. */ ?>
-                <h2>Diagnose? Keine Voraussetzung für ein Gespräch.</h2>
+                <h2><?= t('neuro.diagnose.titel') ?></h2>
             </div>
         </div>
 
         <div class="prose">
-            <p>
-                Vielleicht hast du eine Diagnose. Vielleicht bist du gerade in einer
-                Diagnostik. Vielleicht vermutest du selbst, dass du neurodivergent bist.
-                Oder du möchtest dich überhaupt keinem Begriff zuordnen und weißt
-                einfach: So, wie andere lernen, funktioniert es für mich nicht besonders
-                gut. Auch dann kannst du dich bei mir melden.
-            </p>
-            <p>
-                Für unsere Zusammenarbeit interessiert mich vor allem, was dir beim
-                Lernen hilft und wo du Unterstützung brauchst.
-            </p>
+            <?= t_absaetze('neuro.diagnose.text') ?>
+            
         </div>
     </div>
 </section>
@@ -331,20 +268,9 @@
         <div class="notice" style="--card-accent: var(--c-violet);">
             <?= icon('shield') ?>
             <div>
-                <h3>Was ich nicht beurteilen kann</h3>
-                <p>
-                    Ich bin Fahrlehrerin – keine Ärztin und keine Psychotherapeutin. Ich
-                    diagnostiziere weder Autismus noch ADHS und kann nicht beurteilen, ob
-                    eine medizinische oder behördliche Abklärung in deinem individuellen
-                    Fall erforderlich ist. Wenn entsprechende Fragen für deine
-                    Fahrerlaubnis geklärt werden müssen, gehören diese zu den zuständigen
-                    Fachleuten und Behörden.
-                </p>
-                <p>
-                    Meine Aufgabe beginnt dort, wo Fahrausbildung beginnt: Ich möchte
-                    herausfinden, wie ich dir etwas so vermitteln kann, dass du es
-                    verstehen, anwenden und schließlich selbstständig umsetzen kannst.
-                </p>
+                <h3><?= t('neuro.grenze.titel') ?></h3>
+                <?= t_absaetze('neuro.grenze.text') ?>
+                
             </div>
         </div>
 
@@ -371,7 +297,7 @@
                      alt="" width="800" height="566" loading="lazy" decoding="async">
             </a>
             <div>
-                <h3>Ausbildung zum Neurodiversitätscoach</h3>
+                <h3><?= t('neuro.zertifikat.titel') ?></h3>
                 <p>
                     <a href="<?= asset('docs/sarah-zertifikat-neurodiversitaetscoach.pdf') ?>"
                        target="_blank" rel="noopener">Mein Zertifikat ansehen</a>
@@ -396,18 +322,12 @@
     <div class="container">
         <div class="section-head">
             <div class="section-head-text">
-                <h2>Du bist unsicher, ob wir zusammenpassen?</h2>
+                <h2><?= t('neuro.passen.titel') ?></h2>
             </div>
         </div>
 
         <div class="prose">
-            <p>
-                Dann können wir genau darüber sprechen. Du musst mir beim ersten Kontakt
-                weder deine Lebensgeschichte erzählen noch eine Diagnose erklären. Sag
-                mir einfach, was dir beim Lernen wichtig ist oder womit du bisher
-                Schwierigkeiten hattest. Dann schauen wir gemeinsam, ob meine Art der
-                Fahrausbildung zu dir passt.
-            </p>
+            <?= t_absaetze('neuro.passen.text') ?>
         </div>
     </div>
 </section>
@@ -429,8 +349,8 @@
     <div class="container">
         <div class="cta-inner">
             <div class="cta-text">
-                <h2>Du musst nicht lernen wie alle anderen.</h2>
-                <p>Du musst lernen, sicher Auto zu fahren.</p>
+                <h2><?= t('neuro.cta.titel') ?></h2>
+                <p><?= t('neuro.cta.text') ?></p>
             </div>
             <?php /* HIER STAND DER SANDER-KNOPF – gefallen am 31.08.2026 mit
                      Ticket SAR-101 (Sarah: „zu viel Sander"). Damit ist auch

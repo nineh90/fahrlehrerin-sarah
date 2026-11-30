@@ -18,12 +18,26 @@ final class AdminDashboardController
         $now    = new DateTimeImmutable('now');
         $videos = Video::all();
 
+        // Seiten mit offenem Entwurf – die Übersicht erinnert daran, damit
+        // eine Vorschau nicht unbemerkt liegen bleibt.
+        $entwuerfe = [];
+        foreach (Texte::seiten() as $slug => $seite) {
+            foreach (Texte::schluessel($slug) as $key) {
+                if (Text::draft($key) !== null) {
+                    $entwuerfe[$slug] = $seite['titel'];
+                    break;
+                }
+            }
+        }
+
         render('admin/dashboard', [
             'title'         => 'Übersicht',
             'now'           => $now,
             'greeting'      => $this->greeting($now),
             'videoCount'    => count($videos),
             'videosVisible' => count(array_filter($videos, static fn ($v) => (int) $v['visible'] === 1)),
+            'seitenCount'   => count(Texte::seiten()),
+            'entwuerfe'     => $entwuerfe,
         ], 'admin/layout');
     }
 

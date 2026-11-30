@@ -85,6 +85,15 @@ $router->post('/admin/zugaenge',                   [AdminUserController::class, 
 $router->post('/admin/zugaenge/{id}/link',         [AdminUserController::class, 'newLink']);
 $router->post('/admin/zugaenge/{id}/loeschen',     [AdminUserController::class, 'destroy']);
 
+/* Texte der Website (30.11.2026). vorschau-beenden steht VOR {slug}, sonst
+   hielte der Router es für den Namen einer Seite. */
+$router->get('/admin/texte',                    [AdminTextController::class, 'index']);
+$router->post('/admin/texte/vorschau-beenden',  [AdminTextController::class, 'endPreview']);
+$router->get('/admin/texte/{slug}',             [AdminTextController::class, 'edit']);
+$router->post('/admin/texte/{slug}/vorschau',   [AdminTextController::class, 'preview']);
+$router->post('/admin/texte/{slug}/freigeben',  [AdminTextController::class, 'publish']);
+$router->post('/admin/texte/{slug}/verwerfen',  [AdminTextController::class, 'discard']);
+
 $router->get('/admin/videos',                   [AdminVideoController::class, 'index']);
 $router->post('/admin/videos',                  [AdminVideoController::class, 'store']);
 $router->post('/admin/videos/{id}',             [AdminVideoController::class, 'update']);

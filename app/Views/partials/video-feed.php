@@ -19,9 +19,9 @@
 ?>
 <div class="video-feed">
     <div class="video-feed-head">
-        <h3>Neu auf TikTok</h3>
+        <h3><?= t('start.tiktok.titel') ?></h3>
         <a class="link-more" href="<?= e(tiktok_url()) ?>" target="_blank" rel="noopener noreferrer">
-            Alle Videos ansehen &nearr;<span class="sr-only"> – öffnet TikTok in neuem Tab</span>
+            <?= t('start.tiktok.link') ?> &nearr;<span class="sr-only"> – öffnet TikTok in neuem Tab</span>
         </a>
     </div>
 

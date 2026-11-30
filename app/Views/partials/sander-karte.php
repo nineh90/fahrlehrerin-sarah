@@ -32,18 +32,14 @@ $sanderUrl  = trim((string) config('school.url'));
 <aside class="enroll-formal feature-card">
     <?php /* Steht VOR der Überschrift der Liste, nicht darunter: erst warum,
              dann was. */ ?>
-    <p class="enroll-formal-lead">
-        Ich bin angestellte Fahrlehrerin, keine eigene Fahrschule. Die Anmeldung
-        läuft deshalb nicht über diese Seite, sondern über
-        <?= $sanderName !== '' ? school_link() : 'meine Fahrschule' ?>. Sag dort einfach,
-        dass du bei mir fahren möchtest.
-    </p>
-    <h3><?= $sanderName !== '' ? e($sanderName) : 'Die Fahrschule' ?> übernimmt</h3>
+    <p class="enroll-formal-lead"><?= t('sander.text', [
+        '{fahrschule}' => $sanderName !== '' ? school_link() : 'meine Fahrschule',
+    ]) ?></p>
+    <h3><?= t('sander.liste.titel', [
+        '{fahrschule}' => $sanderName !== '' ? e($sanderName) : 'Die Fahrschule',
+    ]) ?></h3>
     <ul class="check-list">
-        <li>Anmeldung und Ausbildungsvertrag</li>
-        <li>Theorieunterricht und Lernmaterial</li>
-        <li>Preise und Abrechnung</li>
-        <li>Anmeldung zur Prüfung bei der Führerscheinstelle</li>
+        <?= t_liste('sander.liste') ?>
     </ul>
     <?php if (school_configured()): ?>
         <a class="btn btn-ghost" href="<?= e($sanderUrl) ?>" target="_blank" rel="noopener">

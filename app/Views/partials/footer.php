@@ -56,34 +56,34 @@
             </div>
 
             <div>
-                <h3>Über mich</h3>
+                <h3><?= t('fuss.spalte1') ?></h3>
                 <ul class="footer-links">
-                    <li><a href="<?= url('/ueber-mich') ?>">Wer ich bin</a></li>
+                    <li><a href="<?= url('/ueber-mich') ?>"><?= t('fuss.link.ueber') ?></a></li>
                     <?php /* Beschriftung wie im Menü (SAR-107): Der Punkt steht
                              direkt über „Neurodivergenz", also genau die Paarung,
                              die deutlich werden soll. Stünde hier weiter „Fahren
                              mit Handicap", widerspräche der Fuß dem Menü. */ ?>
-                    <li><a href="<?= url('/fahren-mit-handicap') ?>">Körperliches Handicap</a></li>
+                    <li><a href="<?= url('/fahren-mit-handicap') ?>"><?= t('fuss.link.handicap') ?></a></li>
                     <?php /* SAR-65. Steht hier FLACH neben den anderen und nicht
                              eingerückt unter „Fahren mit Handicap", obwohl die
                              beiden im Menü eine Gruppe sind: Der Fuß ist eine
                              Liste von Wegen, keine zweite Navigation. Eine
                              Verschachtelung über vier Punkte wäre Aufwand für
                              eine Ordnung, die hier niemand sucht. */ ?>
-                    <li><a href="<?= url('/neurodivergenz') ?>">Neurodivergenz</a></li>
+                    <li><a href="<?= url('/neurodivergenz') ?>"><?= t('fuss.link.neuro') ?></a></li>
                     <?php /* Führt auf den Abschnitt unten auf der Startseite und nicht
                              auf eine eigene Übersichtsseite – die gibt es bewusst nicht
                              (Begründung im PartnerController). Der Sprungpunkt heißt
                              `#wegbegleiter` und sitzt am <section> im gleichnamigen
                              Partial; wer den umbenennt, bricht diesen Link hier mit. */ ?>
-                    <li><a href="<?= url('/') ?>#wegbegleiter">Wegbegleiter</a></li>
-                    <li><a href="<?= url('/kontakt') ?>">Kontakt</a></li>
+                    <li><a href="<?= url('/') ?>#wegbegleiter"><?= t('fuss.link.wegbegleiter') ?></a></li>
+                    <li><a href="<?= url('/kontakt') ?>"><?= t('fuss.link.kontakt') ?></a></li>
                 </ul>
             </div>
 
 
             <div>
-                <h3>Direkt erreichen</h3>
+                <h3><?= t('fuss.spalte2') ?></h3>
                 <ul class="footer-links">
                     <li><a href="tel:<?= e(preg_replace('/\s+/', '', (string) config('contact.phone'))) ?>"><?= e(config('contact.phone')) ?></a></li>
                     <li><a href="mailto:<?= e(config('contact.email')) ?>"><?= e(config('contact.email')) ?></a></li>

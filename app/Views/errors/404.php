@@ -1,13 +1,10 @@
 <section class="section">
     <div class="container center">
         <p class="error-code">404</p>
-        <h1>Diese Seite gibt es nicht</h1>
-        <p class="muted" style="max-width:520px;margin:1rem auto 2rem;">
-            Vielleicht hast du dich vertippt oder der Link ist veraltet.
-            Zurück zur Startseite geht es hier:
-        </p>
+        <h1><?= t('fehler404.titel') ?></h1>
+        <p class="muted" style="max-width:520px;margin:1rem auto 2rem;"><?= t('fehler404.text') ?></p>
         <div class="hero-actions center-actions">
-            <a class="btn btn-primary" href="<?= url('/') ?>">Zur Startseite</a>
+            <a class="btn btn-primary" href="<?= url('/') ?>"><?= t('fehler404.knopf') ?></a>
         </div>
     </div>
 </section>

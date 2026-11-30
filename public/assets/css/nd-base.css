@@ -2289,6 +2289,48 @@ html:not(.has-js) .nav-group:focus-within > .nav-submenu {
 .empty-state { text-align: center; padding: 2.5rem 1rem; color: var(--muted); }
 .empty-state p { margin: 0 0 1.2rem; }
 
+/* ---------- Texte der Website (Admin, 30.11.2026) ----------
+   Seitenliste, Bearbeitungsformular mit fester Knopfleiste, dazu das
+   Hinweisband der Vorschau auf der öffentlichen Seite (.text-preview-band). */
+.text-pages { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+.text-page { display: grid; gap: .3rem; padding: 1rem 1.2rem; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); text-decoration: none; transition: border-color .15s, background .15s; }
+.text-page:hover, .text-page:focus-visible { border-color: var(--accent); background: var(--row-hover); color: var(--text); }
+.text-page-title { font-family: var(--font-head); font-weight: 700; font-size: var(--fs-lg); }
+.text-page-desc { color: var(--text-soft); font-size: var(--fs-sm); }
+.text-page-meta { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-size: var(--fs-xs); }
+.text-back { margin: 0 0 1.2rem; font-size: var(--fs-sm); }
+.text-draft-note { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; justify-content: space-between; }
+.text-draft-note p { margin: 0; flex: 1 1 22rem; }
+.text-help { margin: 0 0 1.5rem; padding: .9rem 1.2rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-card); }
+.text-help summary { cursor: pointer; font-family: var(--font-head); font-weight: 600; }
+.text-help .check-list { margin: .9rem 0 0; }
+.text-field { margin-bottom: 1.4rem; }
+.text-field:last-child { margin-bottom: 0; }
+.text-field label { margin-bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.text-field label + input, .text-field label + textarea { margin-top: .45rem; }
+.text-field.is-draft input, .text-field.is-draft textarea { border-color: var(--yellow-text); }
+.text-kind { font-size: var(--fs-xs); font-weight: 400; }
+.text-field-tools { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; align-items: flex-start; margin-top: .4rem; font-size: var(--fs-xs); }
+.link-button { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer; }
+.link-button:hover { color: var(--accent-hover); }
+.link-button[hidden] { display: none; }
+.text-history summary { cursor: pointer; color: var(--accent); }
+.text-history ul { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; gap: .6rem; }
+.text-history li { display: grid; gap: .2rem; padding: .6rem .8rem; border-left: 3px solid var(--border-strong); background: var(--row-hover); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.text-history-value { white-space: pre-line; color: var(--text-soft); }
+.text-history .link-button { justify-self: start; }
+.text-actions { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; justify-content: flex-end; margin: 0 -.2rem; padding: .9rem 4.6rem .9rem 1.2rem; /* rechts Platz für den Barrierefreiheits-Knopf */ background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius) var(--radius) 0 0; box-shadow: var(--shadow); }
+.text-actions-note { margin: 0 auto 0 0; font-size: var(--fs-sm); color: var(--yellow-text); font-weight: 600; }
+.text-actions-note[hidden] { display: none; }
+
+/* Hinweisband der Vorschau – steht NUR in der Vorschau einer angemeldeten
+   Person im Seitenquelltext, Besucher bekommen es nie zu sehen. */
+.text-preview-band { position: fixed; left: 50%; bottom: 1rem; translate: -50% 0; z-index: 1000; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; max-width: calc(100vw - 2rem); padding: .75rem 1rem .75rem 1.2rem; background: var(--text); color: var(--bg); border-radius: var(--radius); box-shadow: 0 10px 30px rgba(0, 0, 0, .3); font-family: var(--font-body); font-size: var(--fs-sm); }
+.text-preview-band strong { font-family: var(--font-head); }
+.text-preview-band a, .text-preview-band button { color: inherit; }
+.text-preview-band form { margin: 0; }
+.text-preview-band .btn { border-color: currentColor; color: inherit; background: transparent; }
+
 /* Admin-Login */
 .admin-auth-body { background: var(--page-head-bg); }
 .admin-auth { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1.5rem; }

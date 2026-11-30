@@ -39,6 +39,7 @@
 
         <nav class="admin-nav">
             <a class="<?= trim(nav_exact('/admin')) ?>" href="<?= url('/admin') ?>">Übersicht</a>
+            <a class="<?= trim(nav_active('/admin/texte')) ?>" href="<?= url('/admin/texte') ?>">Texte</a>
             <a class="<?= trim(nav_active('/admin/videos')) ?>" href="<?= url('/admin/videos') ?>">Videos</a>
             <a class="<?= trim(nav_active('/admin/zugaenge')) ?>" href="<?= url('/admin/zugaenge') ?>">Zugänge</a>
         </nav>

@@ -169,6 +169,34 @@ function verify_csrf(): void
 // Views
 // ---------------------------------------------------------------------------
 
+/**
+ * Ein pflegbarer Text als HTML (Textverzeichnis, siehe app/Texte.php).
+ * Schon escaped – NICHT noch einmal durch e().
+ * @param array<string, string> $platzhalter '{name}' => fertiges HTML
+ */
+function t(string $key, array $platzhalter = []): string
+{
+    return Texte::html($key, $platzhalter);
+}
+
+/** Ein pflegbares Absatz-Feld als Folge von <p>. Schon escaped. */
+function t_absaetze(string $key, string $klasse = '', array $platzhalter = []): string
+{
+    return Texte::absaetze($key, $klasse, $platzhalter);
+}
+
+/** Ein pflegbares zeilen-Feld als <li>-Folge (das <ul> steht im Template). */
+function t_liste(string $key, array $platzhalter = []): string
+{
+    return Texte::liste($key, $platzhalter);
+}
+
+/** Ein pflegbarer Text als reiner Text, für Attribute – also MIT e() ausgeben. */
+function t_roh(string $key): string
+{
+    return Texte::roh($key);
+}
+
 /** Rendert einen View mit Layout. $data wird als Variablen extrahiert. */
 function view(string $template, array $data = [], string $layout = 'layout'): string
 {

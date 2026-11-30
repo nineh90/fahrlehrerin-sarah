@@ -193,6 +193,26 @@ final class Text
         return $liste;
     }
 
+    /**
+     * Die zuletzt bearbeiteten Texte, neueste zuerst – für die Übersicht.
+     * @return list<array{key: string, updated_at: string, has_draft: int, has_published: int, by_name: ?string, by_email: ?string}>
+     */
+    public static function recent(int $limit = 60): array
+    {
+        $stmt = self::db()->prepare(
+            'SELECT t.key, t.updated_at,
+                    t.draft IS NOT NULL     AS has_draft,
+                    t.published IS NOT NULL AS has_published,
+                    a.name AS by_name, a.email AS by_email
+             FROM texts t LEFT JOIN admins a ON a.id = t.updated_by
+             ORDER BY t.updated_at DESC LIMIT ?'
+        );
+        $stmt->bindValue(1, $limit, PDO::PARAM_INT);
+        $stmt->execute();
+
+        return $stmt->fetchAll();
+    }
+
     /** Zeilen ohne Inhalt brauchen niemand – der Standardtext gilt dann ohnehin. */
     private static function cleanup(PDO $pdo): void
     {

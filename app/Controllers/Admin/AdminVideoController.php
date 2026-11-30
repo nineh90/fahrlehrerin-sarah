@@ -31,7 +31,8 @@ final class AdminVideoController
             set_flash('error', $e->getMessage());
         }
 
-        redirect('/admin/videos');
+        // Das Eintragen geht auch direkt von der Übersicht aus.
+        redirect(($_POST['von'] ?? '') === 'uebersicht' ? '/admin' : '/admin/videos');
     }
 
     public function update(string $id): void

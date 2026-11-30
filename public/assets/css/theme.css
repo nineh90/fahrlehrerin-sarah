@@ -669,13 +669,13 @@
    Startseite dieselbe Kopfkante tragen wie die Kacheln weiter oben. Gezählt
    wird dort das <li>, nicht die Kachel darin – das ist egal, die Eigenschaft
    vererbt sich nach innen und `.partner-card::before` liest sie dort. */
-.card-grid > *:nth-child(7n+1), .process > *:nth-child(7n+1), .stat-grid > *:nth-child(7n+1), .partner-grid > *:nth-child(7n+1) { --card-accent: var(--c-red);    --card-accent-soft: rgba(228, 87, 46, 0.12); }
-.card-grid > *:nth-child(7n+2), .process > *:nth-child(7n+2), .stat-grid > *:nth-child(7n+2), .partner-grid > *:nth-child(7n+2) { --card-accent: var(--c-orange); --card-accent-soft: rgba(240, 138, 36, 0.14); }
-.card-grid > *:nth-child(7n+3), .process > *:nth-child(7n+3), .stat-grid > *:nth-child(7n+3), .partner-grid > *:nth-child(7n+3) { --card-accent: var(--c-yellow); --card-accent-soft: rgba(232, 181, 23, 0.16); }
-.card-grid > *:nth-child(7n+4), .process > *:nth-child(7n+4), .stat-grid > *:nth-child(7n+4), .partner-grid > *:nth-child(7n+4) { --card-accent: var(--c-green);  --card-accent-soft: rgba(62, 165, 91, 0.13); }
-.card-grid > *:nth-child(7n+5), .process > *:nth-child(7n+5), .stat-grid > *:nth-child(7n+5), .partner-grid > *:nth-child(7n+5) { --card-accent: var(--c-teal);   --card-accent-soft: rgba(24, 154, 156, 0.13); }
-.card-grid > *:nth-child(7n+6), .process > *:nth-child(7n+6), .stat-grid > *:nth-child(7n+6), .partner-grid > *:nth-child(7n+6) { --card-accent: var(--c-blue);   --card-accent-soft: rgba(59, 125, 216, 0.13); }
-.card-grid > *:nth-child(7n+7), .process > *:nth-child(7n+7), .stat-grid > *:nth-child(7n+7), .partner-grid > *:nth-child(7n+7) { --card-accent: var(--c-violet); --card-accent-soft: rgba(124, 58, 237, 0.12); }
+.card-grid > *:nth-child(7n+1), .process > *:nth-child(7n+1), .stat-grid > *:nth-child(7n+1), .dash-pages > *:nth-child(7n+1), .partner-grid > *:nth-child(7n+1) { --card-accent: var(--c-red);    --card-accent-soft: rgba(228, 87, 46, 0.12); }
+.card-grid > *:nth-child(7n+2), .process > *:nth-child(7n+2), .stat-grid > *:nth-child(7n+2), .dash-pages > *:nth-child(7n+2), .partner-grid > *:nth-child(7n+2) { --card-accent: var(--c-orange); --card-accent-soft: rgba(240, 138, 36, 0.14); }
+.card-grid > *:nth-child(7n+3), .process > *:nth-child(7n+3), .stat-grid > *:nth-child(7n+3), .dash-pages > *:nth-child(7n+3), .partner-grid > *:nth-child(7n+3) { --card-accent: var(--c-yellow); --card-accent-soft: rgba(232, 181, 23, 0.16); }
+.card-grid > *:nth-child(7n+4), .process > *:nth-child(7n+4), .stat-grid > *:nth-child(7n+4), .dash-pages > *:nth-child(7n+4), .partner-grid > *:nth-child(7n+4) { --card-accent: var(--c-green);  --card-accent-soft: rgba(62, 165, 91, 0.13); }
+.card-grid > *:nth-child(7n+5), .process > *:nth-child(7n+5), .stat-grid > *:nth-child(7n+5), .dash-pages > *:nth-child(7n+5), .partner-grid > *:nth-child(7n+5) { --card-accent: var(--c-teal);   --card-accent-soft: rgba(24, 154, 156, 0.13); }
+.card-grid > *:nth-child(7n+6), .process > *:nth-child(7n+6), .stat-grid > *:nth-child(7n+6), .dash-pages > *:nth-child(7n+6), .partner-grid > *:nth-child(7n+6) { --card-accent: var(--c-blue);   --card-accent-soft: rgba(59, 125, 216, 0.13); }
+.card-grid > *:nth-child(7n+7), .process > *:nth-child(7n+7), .stat-grid > *:nth-child(7n+7), .dash-pages > *:nth-child(7n+7), .partner-grid > *:nth-child(7n+7) { --card-accent: var(--c-violet); --card-accent-soft: rgba(124, 58, 237, 0.12); }
 
 /* Dieselbe Rotation für die Zeitleiste in „Wie du bei mir Fahrschüler:in
    wirst". Sie läuft senkrecht, deshalb steht sie nicht in der Zeile darüber:

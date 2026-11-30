@@ -65,7 +65,7 @@
                 $wartet    = Admin::isPending($admin);
                 ?>
                 <tr>
-                    <td data-label="Name">
+                    <td data-label="Name"><span>
                         <strong><?= e(Admin::label($admin)) ?></strong>
                         <?php if ($ichSelbst): ?><span class="muted">(du)</span><?php endif; ?>
                         <?php if ($admin['invited_by_name'] !== null || $admin['invited_by_email'] !== null): ?>
@@ -73,7 +73,7 @@
                                 eingeladen von <?= e($admin['invited_by_name'] !== '' ? $admin['invited_by_name'] : $admin['invited_by_email']) ?>
                             </span>
                         <?php endif; ?>
-                    </td>
+                    </span></td>
                     <td data-label="E-Mail"><?= e($admin['email']) ?></td>
                     <td data-label="Status">
                         <?php if ($wartet): ?>

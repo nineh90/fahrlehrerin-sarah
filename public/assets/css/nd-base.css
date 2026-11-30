@@ -2172,7 +2172,8 @@ html:not(.has-js) .nav-group:focus-within > .nav-submenu {
 .admin-hero-line strong { color: var(--accent-text); }
 
 /* Zwei gleich starke Spalten (Tagesplan + Ausblick), ab schmal untereinander */
-.admin-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; align-items: start; margin-bottom: 1.5rem; }
+/* min(…, 100%): Auf dem Handy ist weniger als 320 px Platz – sonst ragen die Karten rechts hinaus. */
+.admin-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 1.5rem; align-items: start; margin-bottom: 1.5rem; }
 /* Der Abstand kommt vom Raster – die eigene Karten-Marge würde ihn verdoppeln */
 .admin-cols > .admin-card { margin-bottom: 0; }
 
@@ -2726,6 +2727,10 @@ html:not(.has-js) .nav-group:focus-within > .nav-submenu {
                     translate .34s cubic-bezier(.22, .61, .36, 1);
     }
     .site-header.is-compact .brand { left: var(--container-pad, 22px); translate: 0 0; }
+    /* Die Marke der Schaltzentrale (Seitenleiste, Anmeldeseiten) trägt
+       ebenfalls `.brand`, steht aber nicht im Header. Ohne diese Zeile schwebte
+       ihr Logo auf dem Handy absolut über den Menüpunkten (Nils, 30.11.2026). */
+    .admin-brand, .login-head .brand { position: static; height: auto; translate: none; transition: none; }
 
     .main-nav {
         /* 100% statt fester 72px: Der Header wechselt seine Höhe, das Menü
@@ -2873,6 +2878,18 @@ html:not(.has-js) .nav-group:focus-within > .nav-submenu {
     .cell-actions .inline-form { display: block; margin-left: 0; }
     .data-table td > * { min-width: 0; }
     .data-table td a { overflow-wrap: anywhere; }
+    /* Lange E-Mail-Adressen (Zugänge) brechen sonst nicht um und schieben die Karte breit. */
+    .data-table td { overflow-wrap: anywhere; min-width: 0; }
+    .data-table td::before { margin-right: auto; }
+}
+/* Knopfleiste im Texteditor auf dem Handy: beide Knöpfe nebeneinander,
+   der Barrierefreiheits-Knopf rückt darüber, statt „Veröffentlichen" zu verdecken. */
+@media (max-width: 600px) {
+    .text-actions { padding: .7rem .8rem; gap: .5rem; margin: 0 -.4rem; }
+    .text-actions-note { flex-basis: 100%; margin: 0; font-size: var(--fs-xs); }
+    .text-actions .btn { flex: 1 1 0; padding-left: .6rem; padding-right: .6rem; white-space: nowrap; }
+    .text-actions-lang { display: none; }
+    .admin-body:has(.text-actions) .a11y-tab { bottom: 4.8rem; }
 }
 
 @media (max-width: 500px) {

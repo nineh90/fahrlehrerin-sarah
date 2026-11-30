@@ -116,7 +116,7 @@ $slug = $seite['slug'];
         <p class="text-actions-note" data-text-dirty hidden>Ungespeicherte Änderungen</p>
         <button class="btn btn-ghost" type="submit" formtarget="_blank"
                 formaction="<?= url('/admin/texte/' . $slug . '/vorschau') ?>" data-text-preview>
-            Vorschau ansehen &nearr;
+            Vorschau<span class="text-actions-lang"> ansehen</span> &nearr;
         </button>
         <button class="btn btn-primary" type="submit" data-text-publish>Veröffentlichen</button>
     </div>

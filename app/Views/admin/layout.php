@@ -38,18 +38,7 @@
         </a>
 
         <nav class="admin-nav">
-            <?php $unread = admin_unread_count(); ?>
             <a class="<?= trim(nav_exact('/admin')) ?>" href="<?= url('/admin') ?>">Übersicht</a>
-            <a class="<?= trim(nav_active('/admin/benachrichtigungen')) ?>"
-               href="<?= url('/admin/benachrichtigungen') ?>">
-                Posteingang
-                <?php if ($unread > 0): ?>
-                    <span class="nav-badge" aria-label="<?= $unread ?> ungelesen"><?= $unread ?></span>
-                <?php endif; ?>
-            </a>
-            <a class="<?= trim(nav_active('/admin/termine')) ?>" href="<?= url('/admin/termine') ?>">Termine</a>
-            <a class="<?= trim(nav_active('/admin/buchungen')) ?>" href="<?= url('/admin/buchungen') ?>">Buchungen</a>
-            <a class="<?= trim(nav_active('/admin/schueler')) ?>" href="<?= url('/admin/schueler') ?>">Fahrschüler:innen</a>
             <a class="<?= trim(nav_active('/admin/videos')) ?>" href="<?= url('/admin/videos') ?>">Videos</a>
         </nav>
 
@@ -75,15 +64,6 @@
                 <h1><?= e($title ?? 'Schaltzentrale') ?></h1>
             </div>
             <div class="admin-topbar-right">
-                <?php $unreadTop = admin_unread_count(); ?>
-                <a class="topbar-bell<?= $unreadTop > 0 ? ' has-unread' : '' ?>"
-                   href="<?= url('/admin/benachrichtigungen') ?>"
-                   aria-label="Posteingang<?= $unreadTop > 0 ? ': ' . $unreadTop . ' ungelesen' : '' ?>">
-                    <?= icon('bell') ?>
-                    <?php if ($unreadTop > 0): ?>
-                        <span class="bell-dot"><?= $unreadTop > 9 ? '9+' : $unreadTop ?></span>
-                    <?php endif; ?>
-                </a>
                 <span class="admin-user"><?= e(Auth::user()['email'] ?? '') ?></span>
             </div>
         </div>

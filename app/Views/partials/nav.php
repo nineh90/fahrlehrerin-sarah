@@ -154,53 +154,11 @@
                      weg, endet das Menü in einer Reihe gleich aussehender
                      Wörter und niemand weiß, was der nächste Schritt ist.
 
-                     Kontakt ist dieser Schritt, solange die Terminplanung
-                     ruht: Wer nicht anrufen will, schreibt. Kommt „Termine"
-                     zurück, gehört der Knopf wieder dorthin – zwei
-                     hervorgehobene Punkte nebeneinander sind keiner. */ ?>
+                     Kontakt ist dieser Schritt: Wer nicht anrufen will,
+                     schreibt. Die Terminplanung ist seit dem 30.11.2026
+                     komplett entfernt – die Fahrschule hat ein eigenes
+                     System. */ ?>
             <a class="btn btn-primary btn-sm nav-cta<?= nav_active('/kontakt') ?>" href="<?= url('/kontakt') ?>">Kontakt</a>
-
-            <?php /* HIER STAND DER WEG IN SARAHS TERMINPLANUNG, bis zum
-                     21.08.2026 (ihr Ticket SAR-54): „Anmelden" und „Termine",
-                     für Angemeldete stattdessen „Meine Stunden", „Abmelden"
-                     und „Stunde eintragen".
-
-                     Der Grund ist keiner der Website: Ihre Fahrschule bekommt
-                     ab September ein neues System, das Termine wohl selbst
-                     freigeben kann. Bis das geklärt ist, soll ihre eigene
-                     Planung nicht mehr angeboten werden – „aber nicht
-                     verwerfen".
-
-                     Deshalb ist der Block nicht gelöscht, sondern hängt an
-                     `termine_oeffentlich()` (helpers.php). Steht der Schalter
-                     wieder auf true, ist das Menü unverändert das von vorher,
-                     inklusive des angemeldeten Zustands. */ ?>
-            <?php if (termine_oeffentlich()): ?>
-                <?php if (StudentAuth::check()): ?>
-                    <a class="nav-link<?= nav_active('/meine-termine') ?>" href="<?= url('/meine-termine') ?>">Meine Stunden</a>
-                    <form class="inline-form" method="post" action="<?= url('/logout') ?>">
-                        <?= csrf_field() ?>
-                        <button class="nav-link" type="submit">Abmelden</button>
-                    </form>
-                    <a class="btn btn-primary btn-sm nav-cta<?= nav_active('/termine') ?>" href="<?= url('/termine') ?>">Stunde eintragen</a>
-                <?php else: ?>
-                    <a class="nav-link<?= nav_active('/login') ?>" href="<?= url('/login') ?>">Anmelden</a>
-                    <?php /* Hieß bis zum 17.08.2026 „Meine freien Zeiten" (Sarah,
-                             Ticket SAR-26). Weil die Knöpfe auf den Seiten seit
-                             SAR-22 heißen wie ihr Menüpunkt, ist der Name hier
-                             die Quelle: Wer ihn ändert, ändert ihn auch in
-                             home.php, ueber-mich.php und footer.php mit.
-
-                             Die Zielseite selbst heißt weiter „Meine freien
-                             Zeiten" – das ist kein Versehen, siehe CLAUDE.md:
-                             Die Terminplanung ist Sarahs eigenes Werkzeug, kein
-                             Buchungssystem der Fahrschule. Das „meine" sagt
-                             genau das. Als Wegweiser im Header ist „Termine"
-                             trotzdem besser, weil er kurz sein muss und neben
-                             „Anmelden" steht. */ ?>
-                    <a class="btn btn-primary btn-sm nav-cta<?= nav_active('/termine') ?>" href="<?= url('/termine') ?>">Termine</a>
-                <?php endif; ?>
-            <?php endif; ?>
 
             <?php /* SARAHS KANÄLE, ABER NUR AUF DEM HANDY (21.08.2026).
 

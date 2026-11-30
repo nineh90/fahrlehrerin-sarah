@@ -3,8 +3,6 @@ declare(strict_types=1);
 
 /**
  * Session-basierte Admin-Authentifizierung (Sarah).
- * Der Schüler-Login läuft getrennt über StudentAuth – beide können
- * gleichzeitig aktiv sein, ohne sich in die Quere zu kommen.
  */
 final class Auth
 {
@@ -91,7 +89,7 @@ final class Auth
 
     /**
      * Setzt ein neues Passwort. Gibt null bei Erfolg zurück, sonst die
-     * Fehlermeldung – dasselbe Muster wie im Booking-Model.
+     * Fehlermeldung.
      */
     public static function changePassword(string $current, string $new, string $repeat): ?string
     {

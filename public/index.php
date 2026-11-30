@@ -61,21 +61,6 @@ $router->get('/robots.txt',          [RobotsController::class, 'index']);
 $router->get('/sitemap.xml',         [SitemapController::class, 'index']);
 
 // ---------------------------------------------------------------------------
-// Schüler-Bereich: Login + Terminbuchung
-// ---------------------------------------------------------------------------
-$router->get('/login',   [StudentAuthController::class, 'showLogin']);
-$router->post('/login',  [StudentAuthController::class, 'login']);
-$router->post('/logout', [StudentAuthController::class, 'logout']);
-
-$router->get('/termine',                [SlotController::class, 'index']);
-$router->post('/termine/{id}/buchen',   [BookingController::class, 'store']);
-
-$router->get('/meine-termine',                 [BookingController::class, 'index']);
-$router->post('/buchung/{id}/stornieren',      [BookingController::class, 'cancel']);
-$router->get('/buchung/{id}/verschieben',      [BookingController::class, 'showReschedule']);
-$router->post('/buchung/{id}/verschieben',     [BookingController::class, 'reschedule']);
-
-// ---------------------------------------------------------------------------
 // Admin-Bereich (Sarah)
 // ---------------------------------------------------------------------------
 $router->get('/admin/login',   [AdminAuthController::class, 'showLogin']);
@@ -86,30 +71,6 @@ $router->get('/admin', [AdminDashboardController::class, 'index']);
 
 $router->get('/admin/passwort',  [AdminAccountController::class, 'edit']);
 $router->post('/admin/passwort', [AdminAccountController::class, 'update']);
-
-$router->get('/admin/termine',                 [AdminSlotController::class, 'index']);
-$router->get('/admin/termine/neu',             [AdminSlotController::class, 'create']);
-$router->post('/admin/termine',                [AdminSlotController::class, 'store']);
-$router->get('/admin/termine/serie',           [AdminSlotController::class, 'createSeries']);
-$router->post('/admin/termine/serie',          [AdminSlotController::class, 'storeSeries']);
-$router->post('/admin/termine/{id}/loeschen',  [AdminSlotController::class, 'destroy']);
-$router->post('/admin/termine/{id}/sperren',   [AdminSlotController::class, 'toggleBlocked']);
-$router->post('/admin/termine/{id}/zuweisen',  [AdminSlotController::class, 'assign']);
-
-$router->get('/admin/schueler',                [AdminStudentController::class, 'index']);
-$router->get('/admin/schueler/neu',            [AdminStudentController::class, 'create']);
-$router->post('/admin/schueler',               [AdminStudentController::class, 'store']);
-$router->get('/admin/schueler/{id}/bearbeiten', [AdminStudentController::class, 'edit']);
-$router->post('/admin/schueler/{id}',          [AdminStudentController::class, 'update']);
-$router->post('/admin/schueler/{id}/pin',      [AdminStudentController::class, 'resetPin']);
-$router->post('/admin/schueler/{id}/loeschen', [AdminStudentController::class, 'destroy']);
-
-$router->get('/admin/buchungen',                    [AdminBookingController::class, 'index']);
-$router->post('/admin/buchungen/{id}/stornieren',   [AdminBookingController::class, 'cancel']);
-
-$router->get('/admin/benachrichtigungen',                  [AdminNotificationController::class, 'index']);
-$router->post('/admin/benachrichtigungen/gelesen',         [AdminNotificationController::class, 'markAllRead']);
-$router->post('/admin/benachrichtigungen/{id}/gelesen',    [AdminNotificationController::class, 'markRead']);
 
 $router->get('/admin/videos',                   [AdminVideoController::class, 'index']);
 $router->post('/admin/videos',                  [AdminVideoController::class, 'store']);

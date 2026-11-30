@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * Minimalistischer Router. Routen werden als (Methode, Pfad, Handler) registriert.
- * Pfad-Platzhalter in geschweiften Klammern, z.B. /buchung/{id}/stornieren.
+ * Pfad-Platzhalter in geschweiften Klammern, z.B. /admin/videos/{id}/loeschen.
  * Handler: [ControllerClass::class, 'methode'].
  */
 final class Router

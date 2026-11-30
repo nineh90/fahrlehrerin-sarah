@@ -13,9 +13,8 @@ $seitenTitel = $metaTitle ?? (($title ?? 'Fahrlehrerin Sarah') . ' · Fahrlehrer
 $seitenText  = $metaDescription
     ?? 'Sarah ist Fahrlehrerin in ' . config('contact.city')
      . ' – mit Geduld, klaren Ansagen und Erfahrung im Fahren mit Handicap.';
-/* Der Canonical zeigt auf den Pfad OHNE Query-String. Genau darum geht es:
-   /termine?woche=3 und /termine sind dieselbe Seite, und die Adresse mit
-   Parameter soll nicht als eigene in den Index. */
+/* Der Canonical zeigt auf den Pfad OHNE Query-String: Eine Adresse mit
+   Parameter (?utm_source=… & Co.) soll nicht als eigene Seite in den Index. */
 $canonical = absolute_url($canonicalPath ?? current_path());
 ?>
 <!DOCTYPE html>

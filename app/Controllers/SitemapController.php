@@ -17,8 +17,6 @@ declare(strict_types=1);
  * zu behaupten, ist der häufigste Fehler in der Search Console.
  *
  * Nicht dabei und mit Absicht:
- * - /termine, /login, /meine-termine, /buchung/* – Sarahs Werkzeug, nicht ihr
- *   Schaufenster. Die Terminplanung liegt zudem auf Eis (Stand 20.08.2026).
  * - /admin/* – versteht sich.
  * - /impressum, /datenschutz – dürfen gefunden werden, müssen aber nicht
  *   beworben werden. Sie stehen im Fuß jeder Seite und werden darüber

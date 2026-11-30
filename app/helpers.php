@@ -400,25 +400,6 @@ function area_sentence(string $conjunction = 'und'): string
  *
  * Gibt fertiges HTML zurück (deshalb NICHT noch einmal durch e() schicken).
  */
-/**
- * Führt die Website öffentlich zur Terminplanung?
- *
- * Seit SAR-54 (21.08.2026) lautet die Antwort nein – die Begründung steht bei
- * `booking.public` in config.php. Der Helfer steht hier, damit die Frage in
- * den Views ein Wort ist und nicht ein Pfad durch die Konfiguration: Wer eine
- * neue Seite baut, die auf /termine, /login oder /meine-termine zeigt, packt
- * den Link in ein `if (termine_oeffentlich())` und muss nichts weiter wissen.
- *
- * ACHTUNG, DAS IST KEINE ZUGANGSSPERRE. Die Routen bleiben offen, wer die
- * Adresse kennt, kommt hin. Genau so beauftragt: „nur erst mal nicht über die
- * Website erreichbar". Wer daraus eine echte Sperre machen will, tut das im
- * Router und nicht hier.
- */
-function termine_oeffentlich(): bool
-{
-    return (bool) config('booking.public');
-}
-
 function school_link(): string
 {
     $name = trim((string) config('school.name'));
@@ -536,28 +517,6 @@ function youtube_url(): string
     return 'https://www.youtube.com/@' . config('social.youtube_handle');
 }
 
-/**
- * Anzahl ungelesener Meldungen für das Zählerchen in der Admin-Navigation.
- *
- * Steht hier und nicht im View, damit das Layout kein Model direkt befragt.
- * Pro Request nur eine Abfrage. Fehlt die Tabelle (Datenbank älter als das
- * Benachrichtigungs-Modul), ist die Antwort 0 statt eines Fehlers – die
- * Schaltzentrale soll deswegen nicht stehen bleiben.
- */
-function admin_unread_count(): int
-{
-    static $count = null;
-    if ($count === null) {
-        try {
-            $count = Notification::unreadCount();
-        } catch (Throwable) {
-            $count = 0;
-        }
-    }
-
-    return $count;
-}
-
 /** Liest alten Formularwert nach Validierungsfehler. */
 function old(string $key, array $values, string $default = ''): string
 {
@@ -642,61 +601,6 @@ function time_ago(DateTimeInterface $date): string
     };
 }
 
-/** Montag der Woche, in der $date liegt (00:00 Uhr). */
-function week_start(DateTimeInterface $date): DateTimeImmutable
-{
-    $d = DateTimeImmutable::createFromInterface($date);
-    return $d->modify('monday this week')->setTime(0, 0);
-}
-
-/**
- * Übersetzt den ?woche=-Parameter (Offset in Wochen ab dieser Woche)
- * in den Montag der gewünschten Woche. Begrenzt auf -1 … +12 Wochen.
- */
-function week_from_offset(mixed $offset): DateTimeImmutable
-{
-    $weeks = max(-1, min(12, (int) $offset));
-    return week_start(new DateTimeImmutable('now'))->modify(sprintf('%+d weeks', $weeks));
-}
-
-/**
- * Umkehrung von week_from_offset(): In wie vielen Wochen ab dieser Woche liegt
- * das Datum? Damit lässt sich zu einem Termin der passende ?woche=-Link bauen.
- */
-function week_offset_of(DateTimeInterface $date): int
-{
-    $current = week_start(new DateTimeImmutable('now'));
-    $target  = week_start($date);
-
-    // Über die Zeitstempel und gerundet: Bei der Zeitumstellung ist eine Woche
-    // 23 bzw. 25 Stunden lang, eine Ganzzahldivision würde dann danebenliegen.
-    return (int) round(($target->getTimestamp() - $current->getTimestamp()) / (7 * 86400));
-}
-
-/**
- * Verteilt Termine auf die sieben Tage einer Woche.
- * Ergebnis: [['date' => DateTimeImmutable, 'slots' => [...]], … ] – immer
- * sieben Einträge, auch wenn ein Tag leer bleibt.
- */
-function group_slots_by_day(array $slots, DateTimeInterface $monday): array
-{
-    $days  = [];
-    $start = DateTimeImmutable::createFromInterface($monday)->setTime(0, 0);
-
-    for ($i = 0; $i < 7; $i++) {
-        $day = $start->modify("+$i days");
-        $days[$day->format('Y-m-d')] = ['date' => $day, 'slots' => []];
-    }
-
-    foreach ($slots as $slot) {
-        $key = dt($slot['starts_at'])->format('Y-m-d');
-        if (isset($days[$key])) {
-            $days[$key]['slots'][] = $slot;
-        }
-    }
-
-    return array_values($days);
-}
 
 /** Liegt das Datum heute? */
 function is_today(DateTimeInterface $date): bool

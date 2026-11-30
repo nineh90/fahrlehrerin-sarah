@@ -29,8 +29,9 @@ final class RobotsController
         }
 
         echo "User-agent: *\n";
-        // Der Adminbereich und die persönlichen Seiten der Fahrschüler:innen
-        // gehören auch im Livebetrieb in keinen Index.
+        // Der Adminbereich gehört auch im Livebetrieb in keinen Index. Die
+        // Sperren für /meine-termine, /buchung und /login sind am 30.11.2026
+        // mit der Terminplanung entfallen – die Adressen antworten mit 404.
         //
         // WICHTIG: Ein Disallow hier ist KEIN noindex. Eine gesperrte Adresse
         // kann trotzdem im Index landen – ohne Beschreibung, weil Google sie
@@ -38,9 +39,6 @@ final class RobotsController
         // dieser Seiten steht deshalb im Layout (SAR-10, $noindex); die
         // beiden Sperren ergänzen sich und ersetzen sich nicht.
         echo "Disallow: /admin\n";
-        echo "Disallow: /meine-termine\n";
-        echo "Disallow: /buchung\n";
-        echo "Disallow: /login\n";
         echo "\n";
         // Wo die Liste der Seiten steht, die in den Index sollen. Ersetzt seit
         // SAR-10 die Zeile `Host:` – die stammt von Yandex, ist nie ein

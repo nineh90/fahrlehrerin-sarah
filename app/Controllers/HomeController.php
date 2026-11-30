@@ -6,15 +6,8 @@ final class HomeController
 {
     public function index(): void
     {
-        /* Bis zum 17.08.2026 holte die Startseite hier die nächsten sechs
-           freien Termine als Appetithappen (`Slot::upcomingFree(6)`). Die
-           Sektion ist auf Sarahs Wunsch entfallen (SAR-27) – der Wochenplan
-           ist nur noch über „Termine" im Header erreichbar.
-
-           Damit stellt die Startseite keine Datenbankabfrage mehr. Wer die
-           Vorschau zurückholt, braucht den Aufruf und `'freeSlots' => …`
-           wieder; `Slot::upcomingFree()` gibt es unverändert, der
-           BookingController arbeitet damit. */
+        /* Die freien Termine, die hier bis zum 17.08.2026 abgefragt wurden,
+           sind mit der Terminplanung am 30.11.2026 ganz entfallen. */
         render('home', [
             'title'           => 'Fahrlehrerin in ' . config('contact.city'),
             /* VOLLER TITEL statt „… · Fahrlehrerin Sarah" (SAR-10). Der Anhang

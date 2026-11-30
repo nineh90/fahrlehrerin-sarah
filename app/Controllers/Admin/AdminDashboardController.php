@@ -4,10 +4,10 @@ declare(strict_types=1);
 /**
  * Startseite des Backends.
  *
- * Reihenfolge nach Dringlichkeit statt nach Datenmodell: erst was sich seit dem
- * letzten Besuch getan hat, dann der heutige Tag, dann die Zahlen und der
- * Ausblick. Sarah macht das hier zwischen zwei Fahrstunden auf – oben steht,
- * was sie sofort wissen muss.
+ * Bis zum 30.11.2026 stand hier Sarahs Tagesplan: Fahrstunden, Posteingang,
+ * Zahlen zur Terminplanung. Mit der Terminplanung ist all das entfallen – die
+ * Fahrschule hat ein eigenes System. Was bleibt, ist ein Einstieg in die
+ * Bereiche, die Sarah selbst pflegt.
  */
 final class AdminDashboardController
 {
@@ -15,17 +15,15 @@ final class AdminDashboardController
     {
         Auth::require();
 
-        $now = new DateTimeImmutable('now');
+        $now    = new DateTimeImmutable('now');
+        $videos = Video::all();
 
         render('admin/dashboard', [
-            'title'    => 'Übersicht',
-            'now'      => $now,
-            'greeting' => $this->greeting($now),
-            'stats'    => Slot::stats(),
-            'today'    => Slot::forDay($now),
-            'upcoming' => Slot::upcomingBooked(6),
-            'unread'   => Notification::recent(5, true),
-            'feed'     => Notification::recent(6),
+            'title'         => 'Übersicht',
+            'now'           => $now,
+            'greeting'      => $this->greeting($now),
+            'videoCount'    => count($videos),
+            'videosVisible' => count(array_filter($videos, static fn ($v) => (int) $v['visible'] === 1)),
         ], 'admin/layout');
     }
 

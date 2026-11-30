@@ -56,19 +56,13 @@ $school = (string) config('school.name');
                     <span class="sr-only">Unterwegs in </span>
                     <span><?= e(area_sentence()) ?></span>
                 </p>
-                <?php /* SEIT SAR-54 STEHT HIER NUR NOCH EIN KNOPF (21.08.2026):
-                         „Termine" ist weg, solange die Planung nicht öffentlich
-                         ist. Der Kontaktknopf wird dafür der Hauptknopf – ein
-                         einzelner Knopf in der Nebenrolle sieht aus, als fehle
-                         der eigentliche. Kommt „Termine" zurück, ist auch die
-                         Rangfolge wieder die alte. */ ?>
+                <?php /* EIN KNOPF, UND ER IST DER HAUPTKNOPF. Bis SAR-54
+                         (21.08.2026) stand davor „Termine"; die Terminplanung
+                         ist seit dem 30.11.2026 ganz entfernt. Ein einzelner
+                         Knopf in der Nebenrolle sähe aus, als fehle der
+                         eigentliche. */ ?>
                 <div class="hero-actions">
-                    <?php if (termine_oeffentlich()): ?>
-                        <a class="btn btn-primary btn-lg" href="<?= url('/termine') ?>">Termine</a>
-                        <a class="btn btn-ghost btn-lg" href="<?= url('/kontakt') ?>">Kontakt</a>
-                    <?php else: ?>
-                        <a class="btn btn-primary btn-lg" href="<?= url('/kontakt') ?>">Kontakt</a>
-                    <?php endif; ?>
+                    <a class="btn btn-primary btn-lg" href="<?= url('/kontakt') ?>">Kontakt</a>
                 </div>
             </div>
 

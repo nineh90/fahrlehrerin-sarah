@@ -28,9 +28,8 @@ declare(strict_types=1);
  * antwortet, kostet höchstens TOTAL_TIMEOUT Sekunden.
  *
  * Warum ein Fehlschlag nicht verschwindet: Er landet in der PHP-Fehlerlog UND
- * in storage/mail.log, und der Grund ist über lastError() abrufbar. Der
- * Notifier hängt ihn an die Meldung in Sarahs Posteingang – sonst merkt es
- * niemand, bis sich jemand nicht anmelden kann, weil die PIN nie ankam.
+ * in storage/mail.log, und der Grund ist über lastError() abrufbar – sonst
+ * merkt es niemand, bis jemand fragt, warum nie eine Antwort kam.
  */
 final class Mailer
 {

@@ -787,25 +787,9 @@ $schoolUrl = trim((string) config('school.url'));
 </section>
 
 <?php /* Hier stand bis zum 17.08.2026 „Wann ich diese Woche Zeit habe": die
-         nächsten sechs freien Stunden als Karten, dazu der Hinweis, dass das
-         Sarahs eigene Planung ist und kein Buchungssystem der Fahrschule.
-
-         Auf ihren Wunsch entfallen (Ticket SAR-27) – der Wochenplan ist nur
-         noch über „Termine" im Header erreichbar. Damit steht die Startseite
-         für das, wer sie ist, und die Planung an einer Stelle statt an zwei.
-
-         Zwei Dinge, die dabei mitgegangen sind und die man kennen muss, falls
-         die Sektion je zurückkommt:
-
-         Der Satz „meine eigene Planung, kein Buchungssystem der Fahrschule"
-         ist die fachliche Abgrenzung und darf nicht ersatzlos verschwinden.
-         Er steht sinngemäß weiter auf /termine („Das ist mein eigener
-         Wochenplan – kein Buchungssystem der Fahrschule"), deshalb war hier
-         nichts nachzutragen.
-
-         `$freeSlots` braucht die Startseite damit nicht mehr; der Aufruf von
-         `Slot::upcomingFree()` ist aus dem HomeController entfernt. Die
-         Methode selbst bleibt – der BookingController arbeitet mit ihr. */ ?>
+         nächsten sechs freien Stunden als Karten (SAR-27 entfernt). Die
+         Terminplanung selbst ist seit dem 30.11.2026 komplett aus dem Projekt
+         entfernt – die Fahrschule hat ein eigenes System. */ ?>
 
 <?php /* Der praktische nächste Schritt. Steht bewusst HIER und nicht weiter oben:
          Wer bis hierhin gelesen hat, ist überzeugt und fragt sich, wie es geht.

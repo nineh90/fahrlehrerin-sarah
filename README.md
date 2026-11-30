@@ -21,14 +21,12 @@ php -S localhost:8000 -t public
 
 Dann <http://localhost:8000> öffnen.
 
-### Demo-Zugänge
+### Zugang zur Schaltzentrale
 
-| Rolle | Adresse | Zugangsdaten |
-|---|---|---|
-| Sarah (Schaltzentrale) | `/admin/login` | `sarah@fahrlehrerinsarah.de` · `sarah12345` |
-| Fahrschülerin Lena | `/login` | `lena@example.de` · PIN `111111` |
-| Fahrschüler Tim | `/login` | `tim@example.de` · PIN `222222` |
-| Fahrschülerin Mia | `/login` | `mia@example.de` · PIN `333333` |
+`/admin/login` mit `ADMIN_EMAIL` und dem `ADMIN_PASSWORD`, das du in deiner
+lokalen `.env` selbst gesetzt hast. Weitere Personen lädst du unter
+„Zugänge" per Link ein. (Die Fahrschüler-Logins gibt es seit dem Entfernen
+der Terminplanung am 30.11.2026 nicht mehr.)
 
 `ADMIN_EMAIL` in der `.env` legt den Zugang nur beim Aufsetzen an. Danach steht die
 Adresse in der Tabelle `admins`, und eine Änderung in der `.env` bewegt sie dort NICHT

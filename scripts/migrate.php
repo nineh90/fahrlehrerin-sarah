@@ -122,6 +122,13 @@ try {
     // 0) Bremse. Das Schema kommt mit DROP TABLE herein – dieser Aufruf ist
     //    also immer ein Totalverlust, nie eine Ergänzung – auf einer
     //    Datenbank mit Sarahs Videos und Texten der Super-GAU.
+    // Kein Standardpasswort mehr in .env.example (30.11.2026) – das Repo ist
+    // öffentlich. Ohne eigenen Wert gibt es keinen Zugang, statt eines leeren.
+    if (strlen((string) config('admin.password')) < 10) {
+        out('✗ ADMIN_PASSWORD in der .env fehlt oder ist kürzer als 10 Zeichen.');
+        exit(1);
+    }
+
     bestaetigung_einholen($pdo, $argv);
 
     // 1) Schema einspielen (setzt die Datenbank neu auf)

@@ -21,13 +21,27 @@ DROP TABLE IF EXISTS admins;
 -- damit ein Einmalpasswort. Solange die Eins steht, landet jeder Aufruf im
 -- Adminbereich auf der Passwortseite – so kann der Zugang gar nicht dauerhaft
 -- mit dem Passwort laufen, das im Klartext in einer Datei stand.
+--
+-- Seit dem 30.11.2026 mehrere Zugänge mit Einladungslink (app/Models/Admin.php).
+-- password_hash = '!' heißt: eingeladen, Passwort noch nicht vergeben.
+-- token_hash ist der SHA-256 des Schlüssels im Link, nie der Schlüssel selbst.
+-- Die Spalten ab `name` legt Admin::db() auf älteren Datenbanken selbst an –
+-- wer hier eine ergänzt, ergänzt sie dort in COLUMNS mit.
 CREATE TABLE admins (
     id                   INTEGER PRIMARY KEY AUTOINCREMENT,
     email                TEXT NOT NULL UNIQUE,
     password_hash        TEXT NOT NULL,
     must_change_password INTEGER NOT NULL DEFAULT 0,
     password_changed_at  DATETIME,
-    created_at           DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+    created_at           DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    name                 TEXT NOT NULL DEFAULT '',
+    token_hash           TEXT,
+    token_purpose        TEXT,
+    token_expires_at     DATETIME,
+    invited_by           INTEGER,
+    last_login_at        DATETIME,
+    failed_logins        INTEGER NOT NULL DEFAULT 0,
+    locked_until         DATETIME
 );
 
 -- Sarahs Videos für die Startseite (SAR-129), eingetragen per Link unter

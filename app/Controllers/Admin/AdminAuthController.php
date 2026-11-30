@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-/** Anmeldung für Sarahs Backend. */
+/** Anmeldung für die Schaltzentrale. */
 final class AdminAuthController
 {
     public function showLogin(): void
@@ -20,11 +20,15 @@ final class AdminAuthController
         $email    = trim((string) ($_POST['email'] ?? ''));
         $password = (string) ($_POST['password'] ?? '');
 
-        if (Auth::attempt($email, $password)) {
+        $ergebnis = Auth::attempt($email, $password);
+        if ($ergebnis === 'ok') {
             redirect('/admin');
         }
 
-        set_flash('error', 'E-Mail oder Passwort stimmen nicht.');
+        set_flash('error', $ergebnis === 'gesperrt'
+            ? 'Zu viele Fehlversuche. Die Anmeldung ist für ' . Admin::LOCK_MINUTES
+                . ' Minuten gesperrt – oder setz dein Passwort über „Passwort vergessen" neu.'
+            : 'E-Mail oder Passwort stimmen nicht.');
         redirect('/admin/login');
     }
 

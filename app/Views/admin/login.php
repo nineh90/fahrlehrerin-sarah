@@ -27,5 +27,7 @@
         </div>
     </form>
 
+    <a class="login-back" href="<?= url('/admin/passwort-vergessen') ?>">Passwort vergessen?</a>
+
     <a class="login-back" href="<?= url('/') ?>">&larr; Zurück zur Website</a>
 </div>

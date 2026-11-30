@@ -2,45 +2,72 @@
 declare(strict_types=1);
 
 /**
- * Session-basierte Admin-Authentifizierung (Sarah).
+ * Session-basierte Anmeldung für die Schaltzentrale.
+ *
+ * Die Daten selbst liegen im Model `Admin`; hier geht es nur um die Sitzung.
+ *
+ * ZWEI PRÜFUNGEN BEI JEDEM AUFRUF, nicht nur beim Anmelden:
+ *   1. Gibt es den Zugang noch? Wer entfernt wurde, fliegt beim nächsten
+ *      Klick raus und nicht erst, wenn die Sitzung von selbst abläuft.
+ *   2. Gilt noch das Passwort, mit dem die Sitzung begonnen hat? In der
+ *      Sitzung steht ein Fingerabdruck des Passwort-Hashes. Ändert sich das
+ *      Passwort – selbst geändert oder über „Passwort vergessen" –, sind alle
+ *      ANDEREN Sitzungen dieses Zugangs damit beendet. Genau das will man,
+ *      wenn man sein Passwort ändert, weil jemand anderes es kennt.
  */
 final class Auth
 {
-    /** Mindestlänge für Sarahs Passwort. Kurz genug zum Merken, lang genug. */
-    public const MIN_PASSWORD_LENGTH = 10;
+    /** Mindestlänge für Passwörter. Steht am Model, hier nur weitergereicht. */
+    public const MIN_PASSWORD_LENGTH = Admin::MIN_PASSWORD_LENGTH;
 
     /** Route, die auch bei erzwungenem Passwortwechsel erreichbar bleiben muss. */
     private const PASSWORD_PATH = '/admin/passwort';
 
-    public static function attempt(string $email, string $password): bool
-    {
-        $admin = self::findByEmail($email);
+    /** Im Lauf eines Requests nur einmal aus der Datenbank lesen. */
+    private static ?array $current = null;
 
-        if (!$admin || !password_verify($password, $admin['password_hash'])) {
-            return false;
+    /**
+     * @return 'ok'|'falsch'|'gesperrt'
+     */
+    public static function attempt(string $email, string $password): string
+    {
+        ['admin' => $admin, 'locked' => $locked] = Admin::verifyLogin($email, $password);
+
+        if ($admin === null) {
+            return $locked ? 'gesperrt' : 'falsch';
         }
 
-        ensure_session();
-        session_regenerate_id(true);
-        $_SESSION['admin_id']    = (int) $admin['id'];
-        $_SESSION['admin_email'] = $admin['email'];
-        return true;
+        self::startSession($admin);
+
+        return 'ok';
+    }
+
+    /** Meldet einen Zugang direkt an – nach dem Setzen des Passworts über einen Link. */
+    public static function loginById(int $id): void
+    {
+        $admin = Admin::find($id);
+        if ($admin !== null) {
+            self::startSession($admin);
+        }
     }
 
     public static function check(): bool
     {
-        ensure_session();
-        return !empty($_SESSION['admin_id']);
+        return self::current() !== null;
     }
 
+    /** @return ?array{id:int, email:string, name:string} */
     public static function user(): ?array
     {
-        if (!self::check()) {
+        $admin = self::current();
+        if ($admin === null) {
             return null;
         }
+
         return [
-            'id'    => $_SESSION['admin_id'],
-            'email' => $_SESSION['admin_email'] ?? '',
+            'id'    => (int) $admin['id'],
+            'email' => (string) $admin['email'],
+            'name'  => (string) $admin['name'],
         ];
     }
 
@@ -100,55 +127,77 @@ final class Auth
         if (!password_verify($current, $admin['password_hash'])) {
             return 'Das aktuelle Passwort stimmt nicht.';
         }
-        if (mb_strlen($new) < self::MIN_PASSWORD_LENGTH) {
-            return sprintf('Das neue Passwort muss mindestens %d Zeichen haben.', self::MIN_PASSWORD_LENGTH);
-        }
-        if ($new !== $repeat) {
-            return 'Die beiden neuen Passwörter stimmen nicht überein.';
+        $fehler = Admin::validatePassword($new, $repeat);
+        if ($fehler !== null) {
+            return $fehler;
         }
         if ($new === $current) {
             return 'Das neue Passwort ist dasselbe wie das alte.';
         }
 
-        Database::connection()->prepare(
-            'UPDATE admins
-                SET password_hash = ?, must_change_password = 0,
-                    password_changed_at = CURRENT_TIMESTAMP
-              WHERE id = ?'
-        )->execute([password_hash($new, PASSWORD_DEFAULT), $admin['id']]);
-
-        // Nach einem Passwortwechsel eine frische Session-ID: Wer die alte
-        // mitgelesen hat, kommt damit nicht weiter.
-        session_regenerate_id(true);
+        Admin::setPassword((int) $admin['id'], $new);
+        // Die eigene Sitzung läuft weiter (frische ID, neuer Fingerabdruck),
+        // alle anderen dieses Zugangs sind damit beendet.
+        self::startSession(Admin::find((int) $admin['id']));
 
         return null;
+    }
+
+    /** Prüft das Passwort der angemeldeten Person – vor Änderungen am eigenen Zugang. */
+    public static function confirmPassword(string $password): bool
+    {
+        $admin = self::current();
+
+        return $admin !== null && password_verify($password, $admin['password_hash']);
     }
 
     public static function logout(): void
     {
         ensure_session();
-        unset($_SESSION['admin_id'], $_SESSION['admin_email']);
+        unset($_SESSION['admin_id'], $_SESSION['admin_pw']);
+        self::$current = null;
     }
 
     // -----------------------------------------------------------------------
 
+    private static function startSession(array $admin): void
+    {
+        ensure_session();
+        session_regenerate_id(true);
+        $_SESSION['admin_id'] = (int) $admin['id'];
+        $_SESSION['admin_pw'] = self::fingerprint($admin);
+        self::$current = $admin;
+    }
+
+    /**
+     * Fingerabdruck des Passwort-Hashes. Nicht der Hash selbst: Der hätte in
+     * der Sitzungsdatei nichts zu suchen.
+     */
+    private static function fingerprint(array $admin): string
+    {
+        return hash('sha256', 'sitzung|' . $admin['password_hash']);
+    }
+
     /** Der angemeldete Datensatz aus der Datenbank (nicht aus der Session). */
     private static function current(): ?array
     {
-        if (!self::check()) {
+        if (self::$current !== null) {
+            return self::$current;
+        }
+
+        ensure_session();
+        if (empty($_SESSION['admin_id'])) {
             return null;
         }
-        $stmt = Database::connection()->prepare('SELECT * FROM admins WHERE id = ? LIMIT 1');
-        $stmt->execute([(int) $_SESSION['admin_id']]);
 
-        return $stmt->fetch() ?: null;
-    }
+        $admin = Admin::find((int) $_SESSION['admin_id']);
+        if ($admin === null || !hash_equals(self::fingerprint($admin), (string) ($_SESSION['admin_pw'] ?? ''))) {
+            // Zugang entfernt oder Passwort inzwischen geändert.
+            unset($_SESSION['admin_id'], $_SESSION['admin_pw']);
 
-    private static function findByEmail(string $email): ?array
-    {
-        $stmt = Database::connection()->prepare('SELECT * FROM admins WHERE email = ? LIMIT 1');
-        $stmt->execute([$email]);
+            return null;
+        }
 
-        return $stmt->fetch() ?: null;
+        return self::$current = $admin;
     }
 }

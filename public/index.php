@@ -69,8 +69,21 @@ $router->post('/admin/logout', [AdminAuthController::class, 'logout']);
 
 $router->get('/admin', [AdminDashboardController::class, 'index']);
 
+/* Ohne Anmeldung erreichbar: Passwort über einen Link setzen (Einladung oder
+   Zurücksetzen) und einen solchen Link anfordern. */
+$router->get('/admin/zugang/{token}',      [AdminAccessController::class, 'show']);
+$router->post('/admin/zugang/{token}',     [AdminAccessController::class, 'store']);
+$router->get('/admin/passwort-vergessen',  [AdminAccessController::class, 'forgot']);
+$router->post('/admin/passwort-vergessen', [AdminAccessController::class, 'sendReset']);
+
 $router->get('/admin/passwort',  [AdminAccountController::class, 'edit']);
 $router->post('/admin/passwort', [AdminAccountController::class, 'update']);
+$router->post('/admin/profil',   [AdminAccountController::class, 'updateProfile']);
+
+$router->get('/admin/zugaenge',                    [AdminUserController::class, 'index']);
+$router->post('/admin/zugaenge',                   [AdminUserController::class, 'invite']);
+$router->post('/admin/zugaenge/{id}/link',         [AdminUserController::class, 'newLink']);
+$router->post('/admin/zugaenge/{id}/loeschen',     [AdminUserController::class, 'destroy']);
 
 $router->get('/admin/videos',                   [AdminVideoController::class, 'index']);
 $router->post('/admin/videos',                  [AdminVideoController::class, 'store']);

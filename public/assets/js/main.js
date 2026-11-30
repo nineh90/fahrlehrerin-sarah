@@ -232,6 +232,27 @@
         });
     });
 
+    // Kopierknopf (Admin, Einladungslink): [data-copy="#feld"] kopiert den
+    // Inhalt des Feldes. Ohne JS bleibt das Feld zum Markieren stehen.
+    document.querySelectorAll('[data-copy]').forEach(function (button) {
+        var field = document.querySelector(button.getAttribute('data-copy'));
+        if (!field) return;
+        var label = button.textContent;
+        field.addEventListener('focus', function () { field.select(); });
+        button.addEventListener('click', function () {
+            field.select();
+            var done = function () {
+                button.textContent = 'Kopiert ✓';
+                setTimeout(function () { button.textContent = label; }, 2000);
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(field.value).then(done, function () {});
+            } else if (document.execCommand && document.execCommand('copy')) {
+                done();
+            }
+        });
+    });
+
     /* =====================================================================
        GETIPPTER HERO  ·  [data-typewriter]
        ---------------------------------------------------------------------

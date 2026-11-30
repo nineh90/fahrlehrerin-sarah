@@ -69,10 +69,43 @@
             <dt>Angemeldet als</dt>
             <dd><?= e(Auth::user()['email'] ?? '') ?></dd>
         </dl>
-
-        <p class="muted" style="margin:0; font-size:var(--fs-xs);">
-            Die E-Mail-Adresse für die Anmeldung lässt sich hier nicht ändern –
-            dafür bin ich zuständig. Sag mir Bescheid, wenn sie anders lauten soll.
-        </p>
     </div>
 </div>
+
+<?php if (!$erzwingt): ?>
+    <?php $ich = Auth::user(); ?>
+    <div class="admin-cols">
+        <div class="admin-card">
+            <div class="admin-card-head">
+                <h2>Name und E-Mail-Adresse</h2>
+            </div>
+
+            <form class="form" method="post" action="<?= url('/admin/profil') ?>">
+                <?= csrf_field() ?>
+
+                <label>
+                    Name
+                    <input type="text" name="name" required maxlength="80"
+                           value="<?= e($ich['name']) ?>" autocomplete="name">
+                </label>
+
+                <label>
+                    E-Mail-Adresse
+                    <input type="email" name="email" required
+                           value="<?= e($ich['email']) ?>" autocomplete="username">
+                    <span class="form-hint">Mit dieser Adresse meldest du dich an, und
+                        dorthin geht der Link, wenn du dein Passwort vergisst.</span>
+                </label>
+
+                <label>
+                    Zur Bestätigung: dein Passwort
+                    <input type="password" name="password" required autocomplete="current-password">
+                </label>
+
+                <div class="form-actions">
+                    <button class="btn btn-primary" type="submit">Speichern</button>
+                </div>
+            </form>
+        </div>
+    </div>
+<?php endif; ?>

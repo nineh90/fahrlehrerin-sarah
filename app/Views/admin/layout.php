@@ -40,6 +40,7 @@
         <nav class="admin-nav">
             <a class="<?= trim(nav_exact('/admin')) ?>" href="<?= url('/admin') ?>">Übersicht</a>
             <a class="<?= trim(nav_active('/admin/videos')) ?>" href="<?= url('/admin/videos') ?>">Videos</a>
+            <a class="<?= trim(nav_active('/admin/zugaenge')) ?>" href="<?= url('/admin/zugaenge') ?>">Zugänge</a>
         </nav>
 
         <div class="admin-sidebar-foot">
@@ -64,7 +65,8 @@
                 <h1><?= e($title ?? 'Schaltzentrale') ?></h1>
             </div>
             <div class="admin-topbar-right">
-                <span class="admin-user"><?= e(Auth::user()['email'] ?? '') ?></span>
+                <?php $ich = Auth::user(); ?>
+                <span class="admin-user"><?= e(($ich['name'] ?? '') !== '' ? $ich['name'] : ($ich['email'] ?? '')) ?></span>
             </div>
         </div>
 

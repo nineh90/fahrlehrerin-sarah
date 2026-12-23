@@ -366,12 +366,7 @@
                      Mega"). Vorher war er orange, gewählt als Abstand zu Teal
                      und Violett der beiden Technikfotos.
 
-                     `--c-green` UND NICHT `--accent`: Der Fleck ist eine
-                     Fläche, und dafür ist das helle Regenbogen-Grün da. Das
-                     dunkle Sander-Grün von SAR-81 ist die Bedienfarbe für Text
-                     und Knöpfe; als 13 % transparente Fläche wäre es ein
-                     Grauschleier. Die Regel dazu steht bei den Status-Farben
-                     in theme.css. */ ?>
+                     Die Farbe setzt `.photo-wrap` in theme.css. */ ?>
             <div class="duo-media photo-wrap">
                 <?php /* WIEDER `sarah-hero.jpg`, seit dem 31.08.2026 (SAR-109).
                          Sarah: „Wollten wir da nicht das Foto ohne Cola und
@@ -604,7 +599,7 @@
 
                  Fällt er irgendwann weg, ist das kein Verlust an Recht, aber
                  einer an Auskunft. */ ?>
-        <div class="notice" style="--card-accent: var(--c-yellow);">
+        <div class="notice" style="--card-accent: var(--accent-surface);">
             <?= icon('shield') ?>
             <div>
                 <h3><?= t('handicap.vertrag.titel') ?></h3>

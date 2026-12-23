@@ -23,7 +23,7 @@
                  Vorlesesoftware den Namen der Seite ersatzlos weg. */ ?>
         <a class="brand" href="<?= url('/') ?>" aria-label="Fahrlehrerin Sarah – zur Startseite">
             <img class="brand-logo brand-logo--full" src="<?= asset('img/logo-sarah-klein.webp') ?>"
-                 alt="" width="255" height="300">
+                 alt="" width="261" height="300">
         </a>
 
         <button class="nav-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mainNav">

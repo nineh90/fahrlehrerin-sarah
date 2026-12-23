@@ -841,7 +841,7 @@ html:not(.has-js) .nav-group:focus-within > .nav-submenu {
 .photo figcaption {
     position: absolute; left: 0; right: 0; bottom: 0;
     padding: .9rem 1.1rem; font-size: var(--fs-sm); line-height: 1.4;
-    color: var(--footer-text); background: linear-gradient(180deg, transparent, rgba(43, 36, 52, .82));
+    color: var(--footer-text); background: linear-gradient(180deg, transparent, rgba(34, 34, 34, .82));
 }
 
 /* ZWEI FOTOS IN EINER MEDIENSPALTE  ·  .photo-pair            (SAR-110)
@@ -1333,13 +1333,6 @@ html:not(.has-js) .nav-group:focus-within > .nav-submenu {
 .facts { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; gap: .9rem; }
 .facts li { display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: start; }
 .facts svg { width: 22px; height: 22px; margin-top: .2rem; color: var(--card-accent, var(--accent)); }
-.facts li:nth-child(7n+1) { --card-accent: var(--c-red); }
-.facts li:nth-child(7n+2) { --card-accent: var(--c-orange); }
-.facts li:nth-child(7n+3) { --card-accent: var(--c-yellow); }
-.facts li:nth-child(7n+4) { --card-accent: var(--c-green); }
-.facts li:nth-child(7n+5) { --card-accent: var(--c-teal); }
-.facts li:nth-child(7n+6) { --card-accent: var(--c-blue); }
-.facts li:nth-child(7n+7) { --card-accent: var(--c-violet); }
 .facts strong { display: block; font-family: var(--font-head); }
 .facts span { color: var(--text-soft); font-size: var(--fs-md); }
 
@@ -1865,14 +1858,7 @@ html:not(.has-js) .nav-group:focus-within > .nav-submenu {
 }
 .branch strong { color: var(--text); font-family: var(--font-head); font-size: var(--fs-md); margin-bottom: .2rem; }
 .branch a { color: var(--accent-text, var(--accent)); }
-/* Dieselbe Rotation wie bei `.facts` – sieben Farben, dann von vorn. */
-.branch:nth-child(7n+1) { --card-accent: var(--c-red); }
-.branch:nth-child(7n+2) { --card-accent: var(--c-orange); }
-.branch:nth-child(7n+3) { --card-accent: var(--c-yellow); }
-.branch:nth-child(7n+4) { --card-accent: var(--c-green); }
-.branch:nth-child(7n+5) { --card-accent: var(--c-teal); }
-.branch:nth-child(7n+6) { --card-accent: var(--c-blue); }
-.branch:nth-child(7n+7) { --card-accent: var(--c-violet); }
+/* Den Farbwechsel für `.facts` und `.branch` setzt theme.css. */
 
 /* =========================================================================
    ND-CREDIT-BAND

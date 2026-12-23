@@ -1,5 +1,11 @@
 # Quelldateien
 
+> **Neues Logo seit SAR-132 (23.12.2026):** `fahrlehrerin_sarah_logo.jpg` ist die
+> Vorlage (per WhatsApp, durchsichtiger Grund dabei schwarz geworden), die beiden
+> `fahrlehrerin_sarah_logo_ansicht_*.jpg` zeigen, wie es aussehen soll. Das alte
+> Logo liegt als `fahrlehrerin_sarah_logo_regenbogen.png` daneben. Gebaut wird
+> alles mit `scripts/logo-ableitungen.py`.
+
 Hier liegen die Vorlagen, aus denen die Bilder in `public/assets/img/` abgeleitet werden.
 Sie liegen **bewusst außerhalb des Webroots** – sie sollen nicht über die Website
 abrufbar sein.

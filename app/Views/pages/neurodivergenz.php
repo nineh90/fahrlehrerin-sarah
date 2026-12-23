@@ -265,7 +265,7 @@
                  im selben Muster: „Ich bin Fahrlehrerin – keine Ärztin und
                  keine Gutachterin" dort, „keine Ärztin und keine
                  Psychotherapeutin" hier. Beide Sätze sind ihre. */ ?>
-        <div class="notice" style="--card-accent: var(--c-violet);">
+        <div class="notice" style="--card-accent: var(--accent-surface);">
             <?= icon('shield') ?>
             <div>
                 <h3><?= t('neuro.grenze.titel') ?></h3>

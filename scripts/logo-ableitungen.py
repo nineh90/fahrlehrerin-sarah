@@ -1,222 +1,151 @@
 #!/usr/bin/env python3
 """
-Baut alle Logo-Dateien in public/assets/img/ aus der Kundenvorlage.
+Baut alle Logo-Dateien in public/assets/img/ aus der Kundenvorlage (SAR-132).
 
     python3 scripts/logo-ableitungen.py
 
-Braucht Pillow, NumPy, SciPy und scikit-image – nur zum Bauen der Bilder, die
-Website selbst hat weiterhin keinen Build-Step. Schickt Sarah ein neues Logo,
-kommt es nach assets-quellen/fahrlehrerin_sarah_logo.png und dieses Skript
-läuft einmal durch; danach die Maße gegenprüfen (siehe unten).
+Braucht nur Pillow und NumPy. Die Website selbst hat weiterhin keinen Build-Step.
 
-WAS HIER ENTSTEHT
+DIE VORLAGE LIEGT AUF SCHWARZ. Sarahs Logo kam per WhatsApp, und dabei ist der
+durchsichtige Grund schwarz geworden. Das lässt sich zurückrechnen, weil das
+Schwarz im Logo keins ist: Die Schrift ist #231F20, der Grund exakt #000000.
+Jeder Bildpunkt ist also „Logofarbe mal Deckkraft", und die Deckkraft ergibt
+sich aus der Helligkeit. Es wird nichts gezeichnet und nichts ergänzt.
 
-    logo-sarah-original-freigestellt.png  Master, weißer Grund entfernt
-    logo-sarah-klein.webp                 Header, Login, Referenzseite
-    logo-sarah-hero.webp                  große Fassung in Reserve
-    logo-sarah-hell.webp                  für den dunklen Fuß und die Sidebar
-    logo-bogen.webp                       nur der Bogen – Vorlage fürs Favicon
-    logo-signet.webp                      Bogen + Lenkrad, ohne Schrift
-    logo-wortmarke.webp                   nur der Schriftzug
-    favicon.png, apple-touch-icon.png     Browser-Symbole
-    logo-sarah-teilen.jpg                 Vorschaubild beim Teilen (og:image)
+DAS GRÜN WIRD ANGEGLICHEN. Geliefert war #4CBB38, Sanders Grün ist #43A22A
+(`--accent-surface` in theme.css). Die Struktur des Pinselstrichs bleibt.
 
-DIE MASSE HÄNGEN AM SEITENVERHÄLTNIS DER VORLAGE. Alle Ableitungen werden über
-die HÖHE gerechnet, die Breite ergibt sich – so verzerrt nichts. Ändert sich
-dadurch die Breite, gehören diese Stellen mit angefasst, sonst springt das
-Layout beim Laden:
-
-    width=… height=… an den <img>-Tags in partials/nav.php, partials/footer.php,
-    admin/layout.php, admin/login.php
-
-Kein Stylesheet lädt logo-bogen.webp mehr (bis SAR-38 war es die Bühne im Hero
-von /ueber-mich, siehe theme.css). Die Datei bleibt trotzdem: Aus ihr entsteht
-hier das Favicon.
-
-Das Skript gibt die neuen Maße am Ende aus.
+Kommt eine neue Vorlage, müssen FELDER und die Bezugsfarben neu gemessen
+werden. Ändert sich das Seitenverhältnis, gehören die width/height-Angaben in
+partials/nav.php, admin/layout.php, admin/login.php,
+admin/passwort-vergessen.php und admin/zugang-setzen.php mit angefasst.
 """
-import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
-from scipy import ndimage
-from skimage.morphology import convex_hull_image
+from PIL import Image, ImageFilter
 
-WURZEL   = Path(__file__).resolve().parent.parent
-VORLAGE  = WURZEL / 'assets-quellen' / 'fahrlehrerin_sarah_logo.png'
-MASTER   = WURZEL / 'assets-quellen' / 'logo-sarah-original-freigestellt.png'
-ZIEL     = WURZEL / 'public' / 'assets' / 'img'
+WURZEL  = Path(__file__).resolve().parent.parent
+VORLAGE = WURZEL / 'assets-quellen' / 'fahrlehrerin_sarah_logo.jpg'
+MASTER  = WURZEL / 'assets-quellen' / 'logo-sarah-original-freigestellt.png'
+ZIEL    = WURZEL / 'public' / 'assets' / 'img'
 
-BG      = (253, 248, 240)   # --bg aus theme.css
-FOOTER  = (43, 36, 52)      # --bg-footer aus theme.css
-WEISS_T = 78                # Abstand zu Weiß, ab dem ein Pixel Hintergrund ist
+SANDER = np.array([67, 162, 42.])      # --accent-surface
+BG     = (255, 255, 255)               # --bg
+HELL   = np.array([245, 245, 245.])    # --footer-text
+DUNKEL = np.array([34, 34, 34.])       # --bg-footer
 
-
-def freistellen(quelle: Path) -> Image.Image:
-    """Weißen Hintergrund entfernen, eingeschlossenes Weiß behalten.
-
-    Wichtig ist der zweite Halbsatz: Die Speichen im Lenkrad und die Innenflächen
-    der Buchstaben sind genauso weiß wie der Hintergrund. Ein reiner Farbschlüssel
-    würde sie mit durchlöchern. Deshalb wird nur die Fläche entfernt, die vom Rand
-    her zusammenhängt.
-    """
-    bild = np.array(Image.open(quelle).convert('RGB'))
-    zu_weiss = np.sqrt(((255 - bild.astype(np.int32)) ** 2).sum(axis=2))
-    flaechen, _ = ndimage.label(zu_weiss <= WEISS_T)
-    am_rand = set(flaechen[0, :]) | set(flaechen[-1, :]) | set(flaechen[:, 0]) | set(flaechen[:, -1])
-    am_rand.discard(0)
-    hintergrund = np.isin(flaechen, list(am_rand))
-    alpha = np.where(hintergrund, 0, 255).astype(np.uint8)
-    return Image.fromarray(np.dstack([bild, alpha]), 'RGBA')
+# Lage der Teile in der Vorlage (x0, y0, x1, y1) und ihre Farbe
+FELDER = {
+    'lenkrad':  ((990, 500, 1402, 908), (35, 31, 32)),
+    'name':     ((664, 915, 1712, 1056), (35, 31, 32)),
+    'sarah':    ((660, 1074, 1720, 1524), (76, 187, 56)),
+    'klasse':   ((770, 1536, 1714, 1634), (35, 31, 32)),
+    'handicap': ((824, 1668, 1672, 1772), (75, 76, 79)),
+}
+BOGEN_GRUEN = np.array([74, 183, 54.])
+BOGEN_VOLL  = 105.   # ab dieser Helligkeit gilt der Pinselstrich als deckend
 
 
-def trimmen(bild: Image.Image) -> Image.Image:
-    a = np.array(bild)
-    ys, xs = np.nonzero(a[..., 3] > 0)
-    return bild.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
+def angleichen(rgb, bezug):
+    """Grüne Bildpunkte auf Sanders Grün ziehen, Grau und Weiß nicht anfassen."""
+    gruen = np.clip((rgb[..., 1] - np.maximum(rgb[..., 0], rgb[..., 2])) / 90, 0, 1)[..., None]
+    return rgb * (1 - gruen) + rgb * (SANDER / bezug) * gruen
 
 
-def teile(voll: Image.Image):
-    """Zerlegt das Logo in Bogen, Lenkrad und Schriftzug.
+def freistellen():
+    """Liefert (Bogen, Inhalt, Inhalt für dunklen Grund) als RGBA-Felder."""
+    a = np.array(Image.open(VORLAGE).convert('RGB')).astype(float)
+    hell = a.max(axis=2)
+    leer = np.zeros((*hell.shape, 4))
+    bogen, inhalt, inhalt_hell = leer.copy(), leer.copy(), leer.copy()
+    innen = np.zeros(hell.shape, bool)
 
-    Der Bogen ist die mit Abstand größte zusammenhängende Fläche. Alles andere
-    liegt entweder IN ihm (Lenkrad, Schrift) oder klebt als Farbspritzer am
-    Pinselstrich. Unterschieden wird über die konvexe Hülle des Bogens – sie
-    schließt die Öffnung des C mit einer Sehne – und über den Abstand zum Strich.
-    """
-    maske = np.array(voll)[..., 3] > 0
-    H, W = maske.shape
-    flaechen, n = ndimage.label(maske, np.ones((3, 3)))
-    groessen = np.array(ndimage.sum(maske, flaechen, range(1, n + 1)))
-    bogen_nr = int(np.argmax(groessen)) + 1
-    bogen = flaechen == bogen_nr
+    for name, ((x0, y0, x1, y1), farbe) in FELDER.items():
+        s = np.s_[y0:y1, x0:x1]
+        innen[s] = True
+        farbe = np.array(farbe, float)
+        deckung = np.clip((hell[s] - 3) / (farbe.max() - 6), 0, 1)
+        ziel = np.broadcast_to(SANDER if name == 'sarah' else farbe, a[s].shape)
+        licht = {'sarah': SANDER, 'handicap': np.array([190, 192, 195.])}.get(name, HELL)
+        ziel_hell = np.broadcast_to(licht, a[s].shape)
+        if name == 'lenkrad':   # das Piktogramm ist weiß, auf dunklem Grund dunkel
+            w = np.clip((hell[s] - 35) / 220, 0, 1)[..., None]
+            ziel = ziel * (1 - w) + 255 * w
+            ziel_hell = ziel_hell * (1 - w) + DUNKEL * w
+        inhalt[s] = np.dstack([ziel, deckung * 255])
+        inhalt_hell[s] = np.dstack([ziel_hell, deckung * 255])
 
-    huelle = convex_hull_image(bogen)
-    abstand = ndimage.distance_transform_edt(~bogen)
-    mindestabstand = max(6, round(W / 80))
-    mindestgroesse = max(24, round(W * H / 8000))
-    kaesten = ndimage.find_objects(flaechen)
-
-    frei_innen = []
-    for i in range(1, n + 1):
-        if i == bogen_nr:
-            continue
-        kasten = kaesten[i - 1]
-        teil = flaechen[kasten] == i
-        if huelle[kasten][teil].all() and abstand[kasten][teil].min() > mindestabstand:
-            frei_innen.append(i)
-
-    inhalt = np.zeros_like(maske)
-    for i in frei_innen:
-        if groessen[i - 1] >= mindestgroesse:
-            inhalt[kaesten[i - 1]] |= flaechen[kaesten[i - 1]] == i
-
-    # Zweiter Durchgang für die Kleinteile: Der Punkt auf dem i gehört zum i, ein
-    # Farbspritzer gehört zu nichts. Das entscheidet die Nähe zum schon erkannten
-    # Inhalt und nicht die Größe – i-Punkte sind winzig.
-    nah_am_inhalt = ndimage.distance_transform_edt(~inhalt) < W / 34
-    for i in frei_innen:
-        if groessen[i - 1] < mindestgroesse:
-            kasten = kaesten[i - 1]
-            teil = flaechen[kasten] == i
-            if nah_am_inhalt[kasten][teil].any():
-                inhalt[kasten] |= teil
-
-    innere = ndimage.label(inhalt, np.ones((3, 3)))
-    lenkrad = innere[0] == int(np.argmax(ndimage.sum(inhalt, innere[0], range(1, innere[1] + 1)))) + 1
-    return maske & ~inhalt, lenkrad, inhalt & ~lenkrad
+    deckung = np.where(innen, 0, np.clip((hell - 6) / (BOGEN_VOLL - 6), 0, 1))
+    # Am Rand zum Schwarz zählt die hellste Farbe in der Nähe als volle Deckung.
+    # Sonst bekäme der weiße Streifen auf hellem Grund eine graue Umrandung.
+    grau = Image.fromarray(hell.astype(np.uint8))
+    rand = (np.array(grau.filter(ImageFilter.MinFilter(9))) < 8) & ~innen
+    umfeld = np.maximum(np.array(grau.filter(ImageFilter.MaxFilter(11))).astype(float), BOGEN_VOLL)
+    deckung = np.where(rand, np.clip((hell - 6) / (umfeld - 6), 0, 1), deckung)
+    farbe = a / np.maximum(deckung, .06)[..., None]
+    # JPEG speichert Farbe gröber als Helligkeit, dünne Ränder sind deshalb grau.
+    # Ihr Farbton kommt aus dem Strich direkt daneben, die Form bleibt unberührt.
+    weich = np.array(Image.fromarray(a.astype(np.uint8)).filter(ImageFilter.GaussianBlur(5))).astype(float)
+    weich *= (umfeld / np.maximum(weich.max(axis=2), 1))[..., None]
+    farbe = np.where(rand[..., None], weich, farbe)
+    farbe *= np.minimum(1, 255 / np.maximum(farbe.max(axis=2), 1))[..., None]
+    bogen[...] = np.dstack([angleichen(farbe, BOGEN_GRUEN), deckung * 255])
+    return bogen, inhalt, inhalt_hell
 
 
-def nur(voll: Image.Image, behalten: np.ndarray) -> Image.Image:
-    """Blendet alles aus, was nicht in der Maske steht – ohne zu beschneiden.
-
-    Der Zuschnitt bleibt bewusst der des vollen Logos. Das war ursprünglich
-    Pflicht: logo-bogen.webp war die Bühne, auf der Sarahs Foto in prozentualen
-    Koordinaten saß – neu getrimmt hätten die Prozente auf etwas anderes
-    gezeigt. Seit SAR-38 gibt es diese Bühne nicht mehr, aber der ungetrimmte
-    Zuschnitt bleibt richtig: Das Favicon setzt den Bogen über die Höhe mittig
-    auf eine quadratische Fläche, und dafür muss die Leinwand dieselbe sein wie
-    beim vollen Logo. Sonst sitzt das Symbol anders im Rahmen als die Marke.
-    """
-    a = np.array(voll).copy()
-    a[..., 3] = np.where(behalten, a[..., 3], 0)
-    return Image.fromarray(a, 'RGBA')
+def bild(*teile):
+    """Die Teile überschneiden sich nicht, deshalb reicht ein Übereinanderlegen."""
+    b = Image.new('RGBA', (teile[0].shape[1], teile[0].shape[0]))
+    for t in teile:
+        b.alpha_composite(Image.fromarray(t.round().clip(0, 255).astype(np.uint8), 'RGBA'))
+    return b
 
 
-def hell(bild: Image.Image) -> Image.Image:
-    """Fassung für dunklen Grund: Schwarz wird hell, Weiß wird dunkel.
-
-    Nur die unbunten Stellen werden getauscht – der Regenbogen bleibt, wie er
-    ist. Sonst wäre es ein Negativ und keine zweite Fassung desselben Logos.
-    """
-    a = np.array(bild).astype(np.float64)
-    rgb = a[..., :3]
-    helligkeit = rgb.mean(axis=2, keepdims=True) / 255.0
-    ersatz = np.array(BG) * (1 - helligkeit) + np.array(FOOTER) * helligkeit
-    buntheit = (rgb.max(axis=2) - rgb.min(axis=2))[..., None]
-    anteil = np.clip(1 - buntheit / 32.0, 0, 1)
-    a[..., :3] = rgb * (1 - anteil) + ersatz * anteil
-    return Image.fromarray(a.round().clip(0, 255).astype(np.uint8), 'RGBA')
+def auf_hoehe(b, hoehe):
+    """Verkleinern mit vormultiplizierter Deckkraft, sonst entstehen Farbsäume."""
+    return b.convert('RGBa').resize((round(b.width * hoehe / b.height), hoehe), Image.LANCZOS).convert('RGBA')
 
 
-def auf_hoehe(bild: Image.Image, hoehe: int) -> Image.Image:
-    breite = max(1, round(bild.size[0] * hoehe / bild.size[1]))
-    return bild.resize((breite, hoehe), Image.LANCZOS)
+def buehne(b, breite, hoehe, inhalt, grund=None):
+    klein = auf_hoehe(b, inhalt)
+    flaeche = Image.new('RGBA', (breite, hoehe), (*grund, 255) if grund else (0, 0, 0, 0))
+    flaeche.alpha_composite(klein, ((breite - klein.width) // 2, (hoehe - klein.height) // 2))
+    return flaeche
 
 
-def buehne(bild: Image.Image, breite: int, hoehe: int, inhalt_hoehe: int, grund=None) -> Image.Image:
-    """Mittig auf eine feste Leinwand setzen – für die Symbole und das og:image."""
-    klein = auf_hoehe(bild, inhalt_hoehe)
-    leinwand = Image.new('RGBA', (breite, hoehe), (*grund, 255) if grund else (0, 0, 0, 0))
-    leinwand.alpha_composite(klein, ((breite - klein.size[0]) // 2, (hoehe - klein.size[1]) // 2))
-    return leinwand
+def main():
+    bogen, inhalt, inhalt_hell = freistellen()
+    voll = bild(bogen, inhalt)
+    kasten = voll.getchannel('A').point(lambda v: 255 if v > 40 else 0).getbbox()
+    voll, dunkel, nur_bogen = (b.crop(kasten) for b in (voll, bild(bogen, inhalt_hell), bild(bogen)))
+    voll.save(MASTER, optimize=True)
 
+    lenkrad = np.zeros_like(inhalt)
+    x0, y0, x1, y1 = FELDER['lenkrad'][0]
+    lenkrad[y0:y1, x0:x1] = inhalt[y0:y1, x0:x1]
+    schrift = inhalt.copy()
+    schrift[y0:y1, x0:x1] = 0
+    wortmarke = bild(schrift)
+    wortmarke = wortmarke.crop(wortmarke.getbbox())
 
-def main() -> int:
-    if not VORLAGE.exists():
-        print(f'Vorlage fehlt: {VORLAGE}', file=sys.stderr)
-        return 1
-
-    frei = freistellen(VORLAGE)
-    frei.save(MASTER)
-    voll = trimmen(frei)
-    bogen, lenkrad, schrift = teile(voll)
-    bogen_bild = nur(voll, bogen)
-    signet = nur(voll, bogen | lenkrad)
-    wortmarke = trimmen(nur(voll, schrift))
-
-    gebaut = []
-
-    def webp(bild, name):
-        bild.save(ZIEL / name, 'WEBP', quality=88, method=6)
-        gebaut.append((name, bild.size))
+    def webp(b, name):
+        b.save(ZIEL / name, 'WEBP', quality=90, method=6)
+        print(f'  {name:<24} {b.width}x{b.height}')
 
     webp(auf_hoehe(voll, 300), 'logo-sarah-klein.webp')
     webp(auf_hoehe(voll, 947), 'logo-sarah-hero.webp')
-    webp(auf_hoehe(hell(voll), 462), 'logo-sarah-hell.webp')
-    webp(auf_hoehe(bogen_bild, 1155), 'logo-bogen.webp')
-    webp(auf_hoehe(signet, 231), 'logo-signet.webp')
-    webp(wortmarke.resize((600, round(600 * wortmarke.size[1] / wortmarke.size[0])), Image.LANCZOS),
-         'logo-wortmarke.webp')
+    webp(auf_hoehe(dunkel, 462), 'logo-sarah-hell.webp')
+    webp(auf_hoehe(nur_bogen, 1155), 'logo-bogen.webp')
+    webp(auf_hoehe(bild(bogen, lenkrad).crop(kasten), 231), 'logo-signet.webp')
+    webp(auf_hoehe(wortmarke, round(600 * wortmarke.height / wortmarke.width)), 'logo-wortmarke.webp')
 
-    # Das Symbol im Browser-Tab zeigt nur den Bogen: Bei 48 px ist der Schriftzug
-    # ein grauer Fleck, der Bogen bleibt erkennbar.
-    buehne(bogen_bild, 48, 48, 44).save(ZIEL / 'favicon.png')
-    gebaut.append(('favicon.png', (48, 48)))
-
-    buehne(voll, 180, 180, 156, grund=BG).convert('RGB').save(ZIEL / 'apple-touch-icon.png')
-    gebaut.append(('apple-touch-icon.png', (180, 180)))
-
-    buehne(voll, 1200, 630, 521, grund=BG).convert('RGB').save(
-        ZIEL / 'logo-sarah-teilen.jpg', quality=86, optimize=True, progressive=True)
-    gebaut.append(('logo-sarah-teilen.jpg', (1200, 630)))
-
-    for name, (b, h) in gebaut:
-        print(f'  {name:<30} {b}x{h}')
-    print('\nMaße geändert? Dann die <img>-Angaben und .hero-arc anpassen (siehe Kopf dieser Datei).')
-    return 0
+    # Im Browser-Tab nur der Bogen: Bei 48 px wäre die Schrift ein grauer Fleck.
+    buehne(nur_bogen, 48, 48, 46).save(ZIEL / 'favicon.png')
+    buehne(voll, 180, 180, 156, BG).convert('RGB').save(ZIEL / 'apple-touch-icon.png')
+    buehne(voll, 1200, 630, 521, BG).convert('RGB').save(
+        ZIEL / 'logo-sarah-teilen.jpg', quality=90, optimize=True, progressive=True)
 
 
 if __name__ == '__main__':
-    raise SystemExit(main())
+    main()

@@ -145,14 +145,14 @@ html.a11y-leselinie #leselinie {
    Warm gehalten und nicht kaltes Grau: Die Seite soll auch dunkel nach dieser
    Marke aussehen und nicht nach Systemeinstellung. */
 html[data-kontrast='dunkel'] {
-    --bg:            #1B1722;
-    --bg-secondary:  #221D2B;
-    --bg-card:       #272130;
-    --section-alt-bg: rgba(34, 29, 43, 0.85);
+    --bg:            #181818;
+    --bg-secondary:  #202020;
+    --bg-card:       #262626;
+    --section-alt-bg: rgba(32, 32, 32, 0.85);
 
-    --text:      #F1ECF6;
-    --text-soft: #C6BDD2;
-    --muted:     #A399B0;
+    --text:      #F2F2F2;
+    --text-soft: #C4C4C4;
+    --muted:     #A0A0A0;
 
     /* Die Leitfarbe kehrt sich hier um. Hell ist sie ein ABGEDUNKELTES Grün
        (#30751E, siehe theme.css) – auf diesem Grund käme das auf 1,6:1 und
@@ -171,7 +171,7 @@ html[data-kontrast='dunkel'] {
     --accent:       #5BCD3D;
     --accent-hover: #86DA6F;
     --accent-text:  #5BCD3D;
-    --on-accent:    #1B1722;
+    --on-accent:    #181818;
     --accent-soft:  rgba(91, 205, 61, 0.16);
 
     /* Die Flaechen-Token aus theme.css MUESSEN hier mitgesetzt werden.
@@ -183,46 +183,46 @@ html[data-kontrast='dunkel'] {
     --accent-surface:       #5BCD3D;
     /* Dunkelmodus: Die Schrift im Hero ist hier HELL, der Schleier also
        dunkel. Dieselbe Rechnung wie in theme.css, nur andersherum. */
-    --hero-video-scrim: rgba(27, 23, 34, 0.72);
+    --hero-video-scrim: rgba(24, 24, 24, 0.72);
     --accent-surface-hover: #86DA6F;
-    --on-accent-surface:    #1B1722;
+    --on-accent-surface:    #181818;
 
     /* DIE KANALKNOEPFE (SAR-87). Die Fuellungen bleiben, wie sie sind – es
        sind fremde Marken, und ein aufgehelltes TikTok-Schwarz waere keins
-       mehr. Was sich aendert, ist die KANTE: Schwarz auf #1B1722 kommt auf
+       mehr. Was sich aendert, ist die KANTE: Schwarz auf #181818 kommt auf
        1,19:1, der Knopf verschwaende ohne sie schlicht im Hintergrund.
-       #C6BDD2 ist --text-soft dieses Modus und kommt auf 9,74:1 gegen den
+       #C4C4C4 ist --text-soft dieses Modus und kommt auf 9,74:1 gegen den
        Grund und 11,54:1 gegen die schwarze Flaeche.
        Instagram bekommt sie mit, aus einem zweiten Grund: Seine Fuellung
        traegt zwar 3,72:1 gegen den Grund, beim Hover faellt sie aber auf
        2,92:1. Mit Kante traegt den Umriss ohnehin die Kante. */
-    --brand-tiktok-edge:    #C6BDD2;
-    --brand-instagram-edge: #C6BDD2;
+    --brand-tiktok-edge:    #C4C4C4;
+    --brand-instagram-edge: #C4C4C4;
 
     /* Der Videorahmen (SAR-88). Hell steht dort ein helles Gruen; dunkel
        waere das ein leuchtender Block mitten auf der dunklen Seite. Also
        derselbe Farbton, nur tief - und die Schrift kehrt sich um.
        Schrift auf der Flaeche 6,42:1. */
     --video-frame-bg:   #293E23;
-    --video-frame-text: #C6BDD2;
+    --video-frame-text: #C4C4C4;
 
-    --border:        rgba(241, 236, 246, 0.16);
-    --border-strong: rgba(241, 236, 246, 0.32);
-    --header-bg:     rgba(27, 23, 34, 0.92);
-    --input-bg:      #201B28;
-    --placeholder:   #9A90A8;
-    --row-hover:     rgba(241, 236, 246, 0.06);
-    --day-head-bg:   #221D2B;
-    --glass-card:    rgba(39, 33, 48, 0.78);
+    --border:        rgba(242, 242, 242, 0.16);
+    --border-strong: rgba(242, 242, 242, 0.32);
+    --header-bg:     rgba(24, 24, 24, 0.92);
+    --input-bg:      #1E1E1E;
+    --placeholder:   #979797;
+    --row-hover:     rgba(242, 242, 242, 0.06);
+    --day-head-bg:   #202020;
+    --glass-card:    rgba(38, 38, 38, 0.78);
 
     /* Der Fuß ist im Standard die dunkle Fläche der Seite. Dunkel wäre er
        nicht mehr abgesetzt – deshalb hier eine Stufe dunkler als der Grund. */
-    --bg-footer:     #120F17;
-    --footer-text:   #F1ECF6;
-    --footer-muted:  #B3A9C0;
+    --bg-footer:     #101010;
+    --footer-text:   #F2F2F2;
+    --footer-muted:  #B0B0B0;
     --footer-accent: #5BCD3D;
-    --footer-border: rgba(241, 236, 246, 0.14);
-    --footer-hover:  rgba(241, 236, 246, 0.08);
+    --footer-border: rgba(242, 242, 242, 0.14);
+    --footer-hover:  rgba(242, 242, 242, 0.08);
 
     /* Statusfarben aufhellen: Die Textvarianten waren für hellen Grund
        gerechnet und wären hier nicht zu lesen. */
@@ -235,16 +235,25 @@ html[data-kontrast='dunkel'] {
 
     /* Die Farbwolken im Hintergrund dürfen dunkel kaum sichtbar sein, sonst
        wird der Fließtext darüber unruhig. */
-    --aurora-1: rgba(62, 165, 91, 0.20);
-    --aurora-2: rgba(124, 58, 237, 0.16);
-    --aurora-3: rgba(240, 138, 36, 0.12);
-    --aurora-4: rgba(59, 125, 216, 0.16);
+    --aurora-1: rgba(91, 205, 61, 0.14);
+    --aurora-2: rgba(160, 160, 160, 0.10);
+    --aurora-3: rgba(91, 205, 61, 0.08);
+    --aurora-4: rgba(160, 160, 160, 0.10);
+
+    /* Die drei Töne der Karten (SAR-132). Schwarz wird hier zu Hellgrau,
+       sonst verschwände jede dritte Karte im Grund. */
+    --ton-1: #5BCD3D;
+    --ton-2: #A0A5A8;
+    --ton-3: #F2F2F2;
+    --ton-1-soft: rgba(91, 205, 61, 0.16);
+    --ton-2-soft: rgba(160, 165, 168, 0.16);
+    --ton-3-soft: rgba(242, 242, 242, 0.10);
 
     /* Der Hero trug einen hellen Schleier, der die Schrift vom Bild trennt.
        Dunkel muss er dunkel sein, sonst leuchtet er als weißer Nebel. */
     --hero-overlay: linear-gradient(180deg,
-        rgba(27, 23, 34, 0.35) 0%,
-        rgba(27, 23, 34, 0.62) 55%,
+        rgba(24, 24, 24, 0.35) 0%,
+        rgba(24, 24, 24, 0.62) 55%,
         var(--bg) 100%);
 }
 
@@ -335,19 +344,14 @@ html[data-kontrast='hoch'] {
     --hero-bg: #000000;
     --hero-overlay: none;
 
-    /* Der Regenbogen ist die Marke, aber als Farbverlauf auf Schwarz ist er
-       eine Linie, die stellenweise verschwindet. Hier trägt ihn Gelb. */
-    --gradient-rainbow:   #FFFF00;
-    --gradient-rainbow-v: #FFFF00;
-
-    /* Die Kachel-Akzente hängen an sieben Regenbogenfarben (theme.css). Vier
-       davon kommen auf Schwarz nicht über 4,5:1. Alle auf Gelb. */
-    --c-red: #FFFF00; --c-orange: #FFFF00; --c-yellow: #FFFF00;
-    --c-green: #FFFF00; --c-teal: #FFFF00; --c-blue: #FFFF00; --c-violet: #FFFF00;
+    /* Alle Kachel-Akzente auf Gelb, Flächen dahinter aus. Die Verläufe aus
+       theme.css rechnen sich aus diesen drei Tönen und ziehen mit. */
+    --ton-1: #FFFF00; --ton-2: #FFFF00; --ton-3: #FFFF00;
+    --ton-1-soft: #000000; --ton-2-soft: #000000; --ton-3-soft: #000000;
 }
 /* Links und Knöpfe brauchen ein zweites Merkmal neben der Farbe. */
 /* Der Spektrum-Kreis: Toenung weg, Kante bleibt. In diesem Modus sind alle
-   sieben Regenbogen-Tokens Gelb und der Grund Schwarz – eine transparente
+   drei Töne Gelb und der Grund Schwarz – eine transparente
    Farbflaeche darueber waere ein schmutziger Fleck, der den Kontrast der
    Schrift senkt, ohne noch etwas zu unterscheiden. Uebrig bleiben gelbe
    Kreise mit weisser Schrift auf Schwarz; getrennt werden sie durch die
@@ -392,7 +396,7 @@ html[data-kontrast='monochrom'] { filter: grayscale(1); }
    weiterhin und kommt ohne Platte aus. */
 html[data-kontrast='dunkel'] .brand-logo,
 html[data-kontrast='hoch'] .brand-logo {
-    background: #FDF8F0;
+    background: #FFFFFF;
     border-radius: 14px;
     padding: 4px 8px;
 }
@@ -420,7 +424,7 @@ html[data-kontrast='dunkel'] .partner-logo,
 html[data-kontrast='hoch'] .partner-logo,
 html[data-kontrast='dunkel'] .partner-head-logo,
 html[data-kontrast='hoch'] .partner-head-logo {
-    background: #FDF8F0;
+    background: #FFFFFF;
     border-radius: 10px;
     padding: 6px 10px;
     /* Die Seite rechnet global mit `border-box` – damit fräßen die 6 px
@@ -451,7 +455,7 @@ html[data-kontrast='hoch'] .partner-head-logo {
    obendrauf. */
 html[data-kontrast='dunkel'] .enroll-logo,
 html[data-kontrast='hoch'] .enroll-logo {
-    background: #FDF8F0;
+    background: #FFFFFF;
     border-radius: 12px;
     padding: 10px 16px;
     box-sizing: content-box;

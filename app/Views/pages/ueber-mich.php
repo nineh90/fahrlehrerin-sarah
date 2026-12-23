@@ -409,7 +409,7 @@ $school = (string) config('school.name');
          zwei abgesetzte Sektionen hintereinander liefen ineinander. */ ?>
 <section class="section">
     <div class="container">
-        <div class="notice" style="--card-accent: var(--c-blue);">
+        <div class="notice" style="--card-accent: var(--accent-surface);">
             <?= icon('shield') ?>
             <div>
                 <h3><?= t('ueber.anmeldung.titel') ?></h3>

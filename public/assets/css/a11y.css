@@ -197,7 +197,10 @@ html[data-kontrast='dunkel'] {
        traegt zwar 3,72:1 gegen den Grund, beim Hover faellt sie aber auf
        2,92:1. Mit Kante traegt den Umriss ohnehin die Kante. */
     --brand-tiktok-edge:    #C4C4C4;
-    --brand-instagram-edge: #C4C4C4;
+    --brand-instagram:       #5BCD3D;
+    --brand-instagram-hover: #86DA6F;
+    --brand-instagram-edge:  #5BCD3D;
+    --on-brand-instagram:    #181818;
 
     /* Der Videorahmen (SAR-88). Hell steht dort ein helles Gruen; dunkel
        waere das ein leuchtender Block mitten auf der dunklen Seite. Also

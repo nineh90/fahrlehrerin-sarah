@@ -35,32 +35,32 @@
     /* =====================================================================
        2. FLÄCHEN  ·  Weiß und helles Grau, wie bei Sander
        ===================================================================== */
-    --bg:           #FFFFFF;   /* Seitenhintergrund */
-    --bg-secondary: #F4F4F4;   /* abgesetzte Sektionen */
+    --bg:           #F3F4F4;   /* Seitenhintergrund */
+    --bg-secondary: #E8EAEA;   /* abgesetzte Sektionen */
     --bg-card:      #FFFFFF;   /* Karten, Formulare */
-    --bg-footer:    #222222;   /* dunkler Fuß + Admin-Sidebar */
+    --bg-footer:    #111111;   /* dunkler Fuß + Admin-Sidebar */
 
     /* Abgesetzte Sektionen liegen leicht durchscheinend über der bewegten
        Hintergrundebene – sonst wären die Farbwolken auf jeder zweiten
        Sektion abgeschnitten. Wer die Aurora abschaltet, setzt hier den
        vollen Wert #F4F4F4 ein und alles sieht aus wie vorher. */
-    --section-alt-bg: rgba(244, 244, 244, 0.80);
+    --section-alt-bg: rgba(229, 232, 232, 0.86);
 
     /* Die vier Wolken der bewegten Hintergrundebene (.page-aurora), sehr
        blass: Darüber steht Fließtext. */
-    --aurora-1: rgba(67, 162, 42, 0.14);
-    --aurora-2: rgba(107, 112, 115, 0.13);
-    --aurora-3: rgba(67, 162, 42, 0.09);
-    --aurora-4: rgba(107, 112, 115, 0.12);
+    --aurora-1: rgba(67, 162, 42, 0.16);
+    --aurora-2: rgba(107, 112, 115, 0.08);
+    --aurora-3: rgba(67, 162, 42, 0.11);
+    --aurora-4: rgba(107, 112, 115, 0.07);
 
     /* =====================================================================
        3. TEXT
        ===================================================================== */
     --text:      #222222;   /* Fließtext, Überschriften */
     --text-soft: #4A4A4A;   /* ruhigere Absätze */
-    /* Meta-Angaben, Labels, Navigation. 5,33:1 auf Weiß, 4,84:1 auf
-       --bg-secondary; gefordert sind 4,5 (WCAG 1.4.3). */
-    --muted:     #6B6B6B;
+    /* Meta-Angaben, Labels, Navigation. Muss auch auf den grauen Sektionen
+       4,5:1 halten (WCAG 1.4.3), Werte im Commit zu SAR-132 nachgerechnet. */
+    --muted:     #54585B;
 
     /* =====================================================================
        4. AKZENT  ·  das Grün der Fahrschule Sander führt
@@ -118,11 +118,14 @@
        gut lesbar" aussieht, liegt fast immer unter 4,5:1 – hell wirkende
        Farben täuschen genau in diesem Bereich.
        ===================================================================== */
-    --accent:       #30751E;
-    --accent-hover: #2A651A;
+    /* SEIT SAR-132 EINE STUFE DUNKLER (war #30751E, siehe Tabelle oben): Die
+       Sektionen sind jetzt grau und liegen unter grauen und grünen Wolken.
+       Gemessen am gerenderten Bild, nicht nur gegen den Grundton. */
+    --accent:       #2A651A;
+    --accent-hover: #235416;
     --on-accent:    #FFFFFF;                    /* Text auf Akzentflächen */
-    --accent-text:  #235416;                    /* Akzentfarbe als Textfarbe (kontraststark) */
-    --accent-soft:  rgba(48, 117, 30, 0.10);    /* zarte Akzentfläche */
+    --accent-text:  #1F4A13;                    /* Akzentfarbe als Textfarbe (kontraststark) */
+    --accent-soft:  rgba(42, 101, 26, 0.10);    /* zarte Akzentfläche */
 
     /* --- SANDERS LOGO-GRÜN FÜR FLÄCHEN (SAR-81, zweiter Durchgang) -------
        DIE LEITFARBE ZERFÄLLT HIER IN ZWEI TOKEN, und das ist die Auflösung
@@ -203,10 +206,12 @@
     --brand-tiktok-edge:     #010101;
     --on-brand-tiktok:       #FFFFFF;
 
-    --brand-instagram:       #D62976;
-    --brand-instagram-hover: #B92264;
-    --brand-instagram-edge:  #D62976;
-    --on-brand-instagram:    #FFFFFF;
+    /* SEIT SAR-132 GRÜN STATT PINK: Die ganze Seite trägt nur noch die Farben
+       des Logos. Was oben zum Instagram-Pink steht, ist die Vorgeschichte. */
+    --brand-instagram:       #43A22A;
+    --brand-instagram-hover: #46AA2C;
+    --brand-instagram-edge:  #43A22A;
+    --on-brand-instagram:    #222222;
 
     /* --- DER RAHMEN UM DAS VIDEO (SAR-88) --------------------------------
        Sarah: „Können wir das lila noch ändern? Gerne ein helles grün?"
@@ -303,7 +308,7 @@
        Akzents; der Farbwechsel auf Grün lässt ihn unberührt – der auf
        Sanders Grün ebenso. */
     --shadow-accent: rgba(34, 34, 34, 0.16);
-    --focus-ring:   #30751E;                    /* Tastatur-Fokus */
+    --focus-ring:   #2A651A;                    /* Tastatur-Fokus */
 
     /* =====================================================================
        5. LINIEN & FLÄCHENDETAILS
@@ -403,12 +408,14 @@
         rgba(255, 255, 255, 0.00) 100%);
 
     --page-head-bg:
-        radial-gradient(700px 300px at 88% -40%, rgba(67, 162, 42, 0.18), transparent 65%),
-        radial-gradient(600px 280px at 10% -20%, rgba(107, 112, 115, 0.16), transparent 65%),
+        
+        radial-gradient(700px 300px at 88% -40%, rgba(67, 162, 42, 0.26), transparent 65%),
+        radial-gradient(600px 280px at 10% -20%, rgba(107, 112, 115, 0.12), transparent 65%),
         var(--bg-secondary);
 
     --cta-bg:
-        radial-gradient(620px 260px at 92% -50%, rgba(67, 162, 42, 0.16), transparent 68%),
+        
+        radial-gradient(620px 260px at 92% -50%, rgba(67, 162, 42, 0.30), transparent 68%),
         linear-gradient(135deg, #FFFFFF, var(--bg-secondary));
 
     /* =====================================================================

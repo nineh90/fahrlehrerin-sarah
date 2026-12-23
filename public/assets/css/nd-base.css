@@ -253,7 +253,7 @@ body { padding-top: var(--header-h, 0px); }
 /* Abmelden ist ein POST-Formular, sieht aber aus wie ein Navigationslink */
 button.nav-link { background: none; border: 0; cursor: pointer; font-family: var(--font-body); font-size: var(--fs-sm); }
 .nav-cta { margin-left: .5rem; }
-.nav-cta.is-active { color: var(--on-accent); }
+.nav-cta.is-active { color: var(--on-accent-surface, var(--on-accent)); }
 
 /* --- Das Untermenü „Schwerpunkte" (SAR-65) --------------------------------
    Zwei Seiten unter einem Punkt: /fahren-mit-handicap und /neurodivergenz.

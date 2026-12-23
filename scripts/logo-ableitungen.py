@@ -31,9 +31,9 @@ MASTER  = WURZEL / 'assets-quellen' / 'logo-sarah-original-freigestellt.png'
 ZIEL    = WURZEL / 'public' / 'assets' / 'img'
 
 SANDER = np.array([67, 162, 42.])      # --accent-surface
-BG     = (255, 255, 255)               # --bg
+BG     = (255, 255, 255)               # Grund für App-Icon und Teilen-Bild
 HELL   = np.array([245, 245, 245.])    # --footer-text
-DUNKEL = np.array([34, 34, 34.])       # --bg-footer
+DUNKEL = np.array([17, 17, 17.])       # --bg-footer
 
 # Lage der Teile in der Vorlage (x0, y0, x1, y1) und ihre Farbe
 FELDER = {
